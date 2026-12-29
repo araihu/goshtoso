@@ -220,11 +220,17 @@ func TestFileInputValidationState(t *testing.T) {
 				for _, id := range []string{"demoUploadError", "demoDropError"} {
 					valid, err := page.Evaluate(`id=>{
       const i=document.getElementById(id),r=i.closest('[class~="group/fileinput"]'),c=r.querySelector('[data-fileinput-variant]'),h=r.querySelector('small');
+      const label=r.firstElementChild;
+      i.focus({preventScroll:true});
       i.setAttribute('aria-invalid','true');
       const danger=document.createElement('span');danger.className='text-danger';r.append(danger);
       const expected=getComputedStyle(danger).color,before=getComputedStyle(c).borderTopColor;
-      const invalid=before===expected&&getComputedStyle(h).color===expected;
-      i.removeAttribute('aria-invalid');const normal=getComputedStyle(c).borderTopColor!==before;
+      const upload=c.dataset.fileinputVariant==='upload';
+      const invalid=before===expected&&getComputedStyle(h).color===expected&&getComputedStyle(label).color===expected
+        &&(!upload||getComputedStyle(c).outlineColor===expected);
+      i.removeAttribute('aria-invalid');
+      const normal=getComputedStyle(c).borderTopColor!==before&&getComputedStyle(h).color!==expected
+        &&getComputedStyle(label).color!==expected&&(!upload||getComputedStyle(c).outlineColor!==expected);
       i.setAttribute('aria-invalid','true');danger.remove();
       const bounds=c.getBoundingClientRect();
       return invalid&&normal&&bounds.left>=0&&bounds.right<=innerWidth+1;
