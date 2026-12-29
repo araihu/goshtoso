@@ -7,6 +7,10 @@
 /* Dark mode variant - enables dark mode with .dark class */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Keep :has() on the file input wrapper. Nesting it inside a group-has
+   :is(... *) selector makes unrelated subtree replacements expensive. */
+@custom-variant fileinput-invalid (:where(.group\/fileinput):has([aria-invalid=true]) &);
+
 /* Arai Hu v11 brand assets consume these semantic values. The SVGs use the
    embedding document's color scheme, so .dark must set color-scheme as well
    as the Tailwind variant. */

@@ -3983,12 +3983,6 @@
       scale: var(--tw-scale-x) var(--tw-scale-y);
     }
   }
-  .group-has-\[\[aria-invalid\=true\]\]\/fileinput\:border-danger:is(:where(.group\/fileinput):has(:is([aria-invalid=true])) *) {
-    border-color: var(--color-danger);
-  }
-  .group-has-\[\[aria-invalid\=true\]\]\/fileinput\:text-danger:is(:where(.group\/fileinput):has(:is([aria-invalid=true])) *) {
-    color: var(--color-danger);
-  }
   .group-data-\[mine\=true\]\:hidden:is(:where(.group)[data-mine="true"] *) {
     display: none;
   }
@@ -4389,9 +4383,6 @@
   }
   .focus-within\:outline-primary:focus-within {
     outline-color: var(--color-primary);
-  }
-  .group-has-\[\[aria-invalid\=true\]\]\/fileinput\:focus-within\:outline-danger:is(:where(.group\/fileinput):has(:is([aria-invalid=true])) *):focus-within {
-    outline-color: var(--color-danger);
   }
   @media (hover: hover) {
     .hover\:translate-y-1\.5:hover {
@@ -6037,12 +6028,6 @@
       color: var(--color-primary-dark);
     }
   }
-  .dark\:group-has-\[\[aria-invalid\=true\]\]\/fileinput\:border-danger:where(.dark, .dark *):is(:where(.group\/fileinput):has(:is([aria-invalid=true])) *) {
-    border-color: var(--color-danger);
-  }
-  .dark\:group-has-\[\[aria-invalid\=true\]\]\/fileinput\:text-danger:where(.dark, .dark *):is(:where(.group\/fileinput):has(:is([aria-invalid=true])) *) {
-    color: var(--color-danger);
-  }
   .group-data-\[mine\=true\]\:dark\:bg-primary-dark:is(:where(.group)[data-mine="true"] *):where(.dark, .dark *) {
     background-color: var(--color-primary-dark);
   }
@@ -6194,9 +6179,6 @@
   }
   .dark\:focus-within\:outline-primary-dark:where(.dark, .dark *):focus-within {
     outline-color: var(--color-primary-dark);
-  }
-  .dark\:group-has-\[\[aria-invalid\=true\]\]\/fileinput\:focus-within\:outline-danger:where(.dark, .dark *):is(:where(.group\/fileinput):has(:is([aria-invalid=true])) *):focus-within {
-    outline-color: var(--color-danger);
   }
   @media (hover: hover) {
     .dark\:hover\:border-outline:where(.dark, .dark *):hover {
@@ -6496,6 +6478,24 @@
         background-color: color-mix(in oklab, var(--color-surface-dark) 60%, transparent);
       }
     }
+  }
+  :where(.group\/fileinput):has([aria-invalid=true]) .fileinput-invalid\:border-danger {
+    border-color: var(--color-danger);
+  }
+  :where(.group\/fileinput):has([aria-invalid=true]) .fileinput-invalid\:text-danger {
+    color: var(--color-danger);
+  }
+  :where(.group\/fileinput):has([aria-invalid=true]) .fileinput-invalid\:focus-within\:outline-danger:focus-within {
+    outline-color: var(--color-danger);
+  }
+  :where(.group\/fileinput):has([aria-invalid=true]) .dark\:fileinput-invalid\:border-danger:where(.dark, .dark *) {
+    border-color: var(--color-danger);
+  }
+  :where(.group\/fileinput):has([aria-invalid=true]) .dark\:fileinput-invalid\:text-danger:where(.dark, .dark *) {
+    color: var(--color-danger);
+  }
+  :where(.group\/fileinput):has([aria-invalid=true]) .dark\:fileinput-invalid\:focus-within\:outline-danger:where(.dark, .dark *):focus-within {
+    outline-color: var(--color-danger);
   }
   .\[\&_pre\]\:min-h-48 pre {
     min-height: calc(var(--spacing) * 48);
