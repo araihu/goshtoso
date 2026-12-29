@@ -99,12 +99,12 @@ func (cfg Config) uploadContainerClasses() string {
 
 // LabelClasses returns CSS classes for the label text above the drop zone
 func (cfg Config) labelClasses() string {
-	return "w-fit pl-0.5 text-sm text-on-surface dark:text-on-surface-dark group-has-[[aria-invalid=true]]/fileinput:text-danger dark:group-has-[[aria-invalid=true]]/fileinput:text-danger"
+	return "w-fit pl-0.5 text-sm text-on-surface dark:text-on-surface-dark fileinput-invalid:text-danger dark:fileinput-invalid:text-danger"
 }
 
 // DropZoneClasses returns the static (non-dynamic) CSS classes for the drop zone
 func (cfg Config) dropZoneClasses() string {
-	base := "flex w-full flex-col items-center justify-center gap-2 rounded-radius border border-dashed p-8 text-on-surface dark:text-on-surface-dark group-has-[[aria-invalid=true]]/fileinput:border-danger dark:group-has-[[aria-invalid=true]]/fileinput:border-danger"
+	base := "flex w-full flex-col items-center justify-center gap-2 rounded-radius border border-dashed p-8 text-on-surface dark:text-on-surface-dark fileinput-invalid:border-danger dark:fileinput-invalid:border-danger"
 	if cfg.Disabled {
 		return base + " opacity-50 cursor-not-allowed"
 	}
@@ -123,7 +123,7 @@ func (cfg Config) isUpload() bool {
 
 // UploadControlClasses returns classes for the compact upload control.
 func (cfg Config) uploadControlClasses() string {
-	base := "flex w-full items-stretch overflow-hidden rounded-radius border border-outline bg-surface-alt text-sm text-on-surface focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary dark:border-outline-dark dark:bg-surface-dark-alt/50 dark:text-on-surface-dark dark:focus-within:outline-primary-dark group-has-[[aria-invalid=true]]/fileinput:border-danger group-has-[[aria-invalid=true]]/fileinput:focus-within:outline-danger dark:group-has-[[aria-invalid=true]]/fileinput:border-danger dark:group-has-[[aria-invalid=true]]/fileinput:focus-within:outline-danger"
+	base := "flex w-full items-stretch overflow-hidden rounded-radius border border-outline bg-surface-alt text-sm text-on-surface focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary dark:border-outline-dark dark:bg-surface-dark-alt/50 dark:text-on-surface-dark dark:focus-within:outline-primary-dark fileinput-invalid:border-danger fileinput-invalid:focus-within:outline-danger dark:fileinput-invalid:border-danger dark:fileinput-invalid:focus-within:outline-danger"
 	if cfg.Disabled {
 		return base + " cursor-not-allowed opacity-75"
 	}
@@ -146,5 +146,5 @@ func (cfg Config) uploadButtonClasses() string {
 
 // HelperTextClasses returns classes for helper text below the field.
 func (cfg Config) helperTextClasses() string {
-	return "pl-0.5 text-xs text-on-surface-muted dark:text-on-surface-dark-muted group-has-[[aria-invalid=true]]/fileinput:text-danger dark:group-has-[[aria-invalid=true]]/fileinput:text-danger"
+	return "pl-0.5 text-xs text-on-surface-muted dark:text-on-surface-dark-muted fileinput-invalid:text-danger dark:fileinput-invalid:text-danger"
 }
