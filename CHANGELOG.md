@@ -2,6 +2,21 @@
 
 All notable changes to Goshtoso are documented in this file.
 
+## [v0.6.5] - 2026-12-29
+
+### Added
+
+- Drawers can show a leading header control and switch to nonmodal behavior above a configured viewport width. Existing drawers stay modal by default.
+- Combobox options can display leading content without changing the selected label or submitted value.
+
+### Fixed
+
+- Scoped file input validation styles to reduce style recalculation when an application replaces unrelated page content. Validation still follows `aria-invalid`.
+
+### Upgrading
+
+- Update the bundled JavaScript and CSS together. Applications that build their own CSS should refresh `goshtoso-theme.css` to include the new file input variant. Tailwind CSS remains at 4.3.3.
+
 ## [v0.6.4] - 2026-11-16
 
 ### Fixed
