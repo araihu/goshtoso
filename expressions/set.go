@@ -25,6 +25,7 @@ type Set struct {
 	Dropdown        Dropdown
 	FileInput       FileInput
 	Form            Form
+	MediaViewer     MediaViewer
 	MediaViewport   MediaViewport
 	Modal           Modal
 	Navbar          Navbar
@@ -215,6 +216,36 @@ type Form struct {
 	DoneLabel string
 	// ErrorTitle defaults to "Validation failed".
 	ErrorTitle string
+}
+
+// MediaViewer supplies labels for image viewers and galleries.
+type MediaViewer struct {
+	// ViewerAriaLabel defaults to "Image viewer".
+	ViewerAriaLabel string
+	// ExpandLabel defaults to "Expand image".
+	ExpandLabel string
+	// CloseLabel defaults to "Close viewer".
+	CloseLabel string
+	// FullscreenLabel defaults to "Enter fullscreen".
+	FullscreenLabel string
+	// ExitFullscreenLabel defaults to "Exit fullscreen".
+	ExitFullscreenLabel string
+	// ToolsLabel defaults to "Fit and pan".
+	ToolsLabel string
+	// PreviousLabel defaults to "Previous image".
+	PreviousLabel string
+	// NextLabel defaults to "Next image".
+	NextLabel string
+	// ThumbnailsLabel defaults to "Choose an image".
+	ThumbnailsLabel string
+	// LoadingLabel defaults to "Loading…".
+	LoadingLabel string
+	// PageError defaults to "Could not load more images.".
+	PageError string
+	// ImageError defaults to "Could not load the image.".
+	ImageError string
+	// RetryLabel defaults to "Retry".
+	RetryLabel string
 }
 
 // MediaViewport supplies text for the viewport and its optional controls.
@@ -612,6 +643,21 @@ func English() Set {
 			DoneLabel:  "Done",
 			ErrorTitle: "Validation failed",
 		},
+		MediaViewer: MediaViewer{
+			ViewerAriaLabel:     "Image viewer",
+			ExpandLabel:         "Expand image",
+			CloseLabel:          "Close viewer",
+			FullscreenLabel:     "Enter fullscreen",
+			ExitFullscreenLabel: "Exit fullscreen",
+			ToolsLabel:          "Fit and pan",
+			PreviousLabel:       "Previous image",
+			NextLabel:           "Next image",
+			ThumbnailsLabel:     "Choose an image",
+			LoadingLabel:        "Loading…",
+			PageError:           "Could not load more images.",
+			ImageError:          "Could not load the image.",
+			RetryLabel:          "Retry",
+		},
 		MediaViewport: MediaViewport{
 			ViewportAriaLabel:   "Media",
 			ControlsAriaLabel:   "Media controls",
@@ -790,6 +836,7 @@ func Merge(base, overrides Set) Set {
 	base.Dropdown = mergeDropdown(base.Dropdown, overrides.Dropdown)
 	base.FileInput = mergeFileInput(base.FileInput, overrides.FileInput)
 	base.Form = mergeForm(base.Form, overrides.Form)
+	base.MediaViewer = mergeMediaViewer(base.MediaViewer, overrides.MediaViewer)
 	base.MediaViewport = mergeMediaViewport(base.MediaViewport, overrides.MediaViewport)
 	base.Modal = mergeModal(base.Modal, overrides.Modal)
 	base.Navbar = mergeNavbar(base.Navbar, overrides.Navbar)
@@ -1025,6 +1072,49 @@ func mergeForm(base, overrides Form) Form {
 	}
 	if overrides.ErrorTitle != "" {
 		base.ErrorTitle = overrides.ErrorTitle
+	}
+	return base
+}
+
+func mergeMediaViewer(base, overrides MediaViewer) MediaViewer {
+	if overrides.ViewerAriaLabel != "" {
+		base.ViewerAriaLabel = overrides.ViewerAriaLabel
+	}
+	if overrides.ExpandLabel != "" {
+		base.ExpandLabel = overrides.ExpandLabel
+	}
+	if overrides.CloseLabel != "" {
+		base.CloseLabel = overrides.CloseLabel
+	}
+	if overrides.FullscreenLabel != "" {
+		base.FullscreenLabel = overrides.FullscreenLabel
+	}
+	if overrides.ExitFullscreenLabel != "" {
+		base.ExitFullscreenLabel = overrides.ExitFullscreenLabel
+	}
+	if overrides.ToolsLabel != "" {
+		base.ToolsLabel = overrides.ToolsLabel
+	}
+	if overrides.PreviousLabel != "" {
+		base.PreviousLabel = overrides.PreviousLabel
+	}
+	if overrides.NextLabel != "" {
+		base.NextLabel = overrides.NextLabel
+	}
+	if overrides.ThumbnailsLabel != "" {
+		base.ThumbnailsLabel = overrides.ThumbnailsLabel
+	}
+	if overrides.LoadingLabel != "" {
+		base.LoadingLabel = overrides.LoadingLabel
+	}
+	if overrides.PageError != "" {
+		base.PageError = overrides.PageError
+	}
+	if overrides.ImageError != "" {
+		base.ImageError = overrides.ImageError
+	}
+	if overrides.RetryLabel != "" {
+		base.RetryLabel = overrides.RetryLabel
 	}
 	return base
 }

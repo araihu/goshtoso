@@ -1,0 +1,83 @@
+package mediaviewer
+
+import (
+    "github.com/araihu/goshtoso/components/mediaviewport"
+    "github.com/araihu/goshtoso/expressions"
+)
+
+templ action(name, label, path string) {
+    <button type="button" data-viewer-action={ name } aria-label={ label } title={ label }>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d={ path }></path>
+        </svg>
+    </button>
+}
+
+templ viewerTemplate(cfg Config, gallery *GalleryConfig, key string, labels expressions.MediaViewer) {
+    <gs-media-viewer
+        id={ cfg.ID } class={ cfg.RootClass } role="group" aria-label={ cfg.AriaLabel }
+        if cfg.HostDialog { data-host-dialog }
+        if gallery != nil {
+            data-items={ templ.JSONString(gallery.Items) }
+            data-selected={ key }
+            if gallery.HasPrevious { data-has-previous }
+            if gallery.HasNext { data-has-next }
+        }
+        data-page-error={ labels.PageError } data-image-error={ labels.ImageError }
+        data-loading={ labels.LoadingLabel } data-exit-label={ labels.ExitFullscreenLabel }
+        { cfg.RootAttrs... }
+    >
+        <div data-viewer-stage>
+            @mediaviewport.MediaViewport(mediaviewport.Config{
+                ID: cfg.ID + "-viewport", Src: cfg.Src, Alt: cfg.Alt, Content: cfg.Content, Expanded: cfg.HostDialog,
+            })
+            <div data-viewer-top>
+                <div data-viewer-description aria-live="polite" aria-atomic="true">
+                    <span data-viewer-caption>{ cfg.Caption }</span>
+                    if gallery != nil {
+                        <span data-viewer-position></span>
+                    }
+                </div>
+                if cfg.Actions != nil {
+                    @cfg.Actions
+                }
+                if !cfg.InlineOnly && !cfg.HostDialog {
+                    @action("expand", labels.ExpandLabel, "M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7")
+                }
+                if cfg.HostDialog || !cfg.InlineOnly {
+                    @action("fullscreen", labels.FullscreenLabel, "M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5")
+                    @action("close", labels.CloseLabel, "M6 6l12 12M6 18L18 6")
+                }
+            </div>
+            <div data-viewer-bottom>
+                <div data-viewer-feedback role="status">
+                    <span></span>
+                    <button hidden type="button" data-viewer-action="retry">{ labels.RetryLabel }</button>
+                </div>
+                <div data-viewer-toolbar>
+                    if gallery != nil {
+                        @action("previous", labels.PreviousLabel, "M15 5l-7 7 7 7")
+                    }
+                    @mediaviewport.MediaControls(mediaviewport.ControlsConfig{
+                        Target: cfg.ID + "-viewport", HideFit: true, HidePan: true,
+                    })
+                    @action("tools", labels.ToolsLabel, "M4 7h4m4 0h8M4 17h8m4 0h4M8 5h4v4H8zM12 15h4v4h-4z")
+                    if gallery != nil {
+                        @action("next", labels.NextLabel, "M9 5l7 7-7 7")
+                    }
+                </div>
+                <div data-viewer-tools hidden>
+                    @mediaviewport.MediaControls(mediaviewport.ControlsConfig{
+                        Target: cfg.ID + "-viewport", HideZoom: true,
+                    })
+                </div>
+                if gallery != nil {
+                    <div data-viewer-strip role="group" aria-label={ labels.ThumbnailsLabel }></div>
+                }
+            </div>
+        </div>
+        if !cfg.HostDialog && !cfg.InlineOnly {
+            <dialog aria-label={ cfg.AriaLabel }></dialog>
+        }
+    </gs-media-viewer>
+}

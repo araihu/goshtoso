@@ -38,6 +38,7 @@ func TestComponentCatalogHasEveryPageOnce(t *testing.T) {
 		{"/components/dependencies", "Display"},
 		{"/components/icon", "Display"},
 		{"/components/kbd", "Display"},
+		{"/components/media-viewer", "Display"},
 		{"/components/media-viewport", "Display"},
 		{"/components/schema-tree", "Display"},
 		{"/components/table", "Display"},

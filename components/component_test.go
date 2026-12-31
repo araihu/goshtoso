@@ -8,7 +8,7 @@ import (
 
 func TestAllKindsAreStableAndUnique(t *testing.T) {
 	kinds := AllKinds()
-	require.Len(t, kinds, 92)
+	require.Len(t, kinds, 94)
 
 	seen := map[Kind]struct{}{}
 	for _, kind := range kinds {

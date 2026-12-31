@@ -609,8 +609,8 @@ so trailing buttons are never nested inside a clickable row. Avoid adding
 ## Component Catalog
 
 All components are imported from `github.com/araihu/goshtoso/components/<name>`.
-The public surface has 62 public component packages and 92 renderable primitives;
-the demo catalog has 58 documentation pages.
+The public surface has 63 public component packages and 94 renderable primitives;
+the demo catalog has 59 documentation pages.
 Run the demo server (`go run ./site/cmd/server`) or visit
 [goshtoso.araihu.com](https://goshtoso.araihu.com/) for interactive examples,
 configuration previews, and API tables.
@@ -642,6 +642,7 @@ configuration previews, and API tables.
 | `kbd` | `components/kbd` | Semantic keyboard shortcut and user input hints |
 | `layout` | `components/layout` | Natural-height Stack, Grid and Masonry collections with optional pointer, keyboard and event-based item movement |
 | `link` | `components/link` | Styled link primitives with external-link and navigation affordances |
+| [`mediaviewer`](MEDIA_VIEWER.md) | `components/mediaviewer` | Expandable images and SVG, keyed galleries and host-owned pagination |
 | [`mediaviewport`](MEDIA_VIEWPORT.md) | `components/mediaviewport` | Independent image and SVG zoom, pan, and accessible controls |
 | `modal` | `components/modal` | General and confirmation dialogs as separate `Modal` and `AlertDialog` primitives; `Tone` belongs to `AlertDialog` |
 | `navbar` | `components/navbar` | Top navigation bar with links, user profile dropdown, action items |

@@ -6,6 +6,8 @@ touch gestures and an SVG diagram. Each viewport owns one image and its
 position. The host owns selection, loading policy, captions, dialog focus,
 scroll locking and dismissal.
 
+For a complete dialog and keyed navigation, see the [media viewer and gallery](MEDIA_VIEWER.md).
+
 ## Using templ
 
 Import `github.com/araihu/goshtoso/components/mediaviewport` and serve
@@ -84,11 +86,12 @@ The event can fire several times during a gesture or a layout change.
 | Method | Behavior |
 | --- | --- |
 | `fit()` | Center the entire image, capped at natural size. This is `100%` and the initial mode. |
-| `fitWidth()`, `fitHeight()` | Fill one axis. Keep the reading position on the other axis where possible. |
+| `fitWidth(point?)`, `fitHeight(point?)` | Fill one axis. Anchor the other axis at client coordinates `{x, y}` or keep its reading position where possible. |
 | `actualSize()` | Render one CSS pixel per intrinsic unit, even for very long images. |
 | `zoom(scale, point?)` | Set an absolute multiple of fit, anchored at client coordinates `{x, y}` or the viewport center. The minimum is 0.25. The maximum permits at least 8×, both axis fits and actual size. |
 | `resize()` | Measure again after a host layout change. Image load, direct child replacement and viewport resize are observed automatically. |
 | `await replaceSource(node, options?)` | Commit a prepared image or SVG. Returns a boolean indicating whether the replacement won. |
+| `cancelInteraction()` | Release active pointers and invalidate a pending source replacement without changing zoom. |
 | `dispose()` | Release observers, listeners, pointer capture and pending work. Removing either element disposes it automatically. Reinserting it reconnects it once. |
 
 The modes are `fit`, `width`, `height`, `actual` and `zoom`. A hidden viewport

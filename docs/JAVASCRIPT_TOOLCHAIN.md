@@ -33,6 +33,7 @@ go run ./cmd/jslint -inventory
 - compatibility builds at `assets/js/combobox.js` (keyboard plus client-mode
   selection) and `assets/js/action-group.js`;
 - optional standalone [media viewport](MEDIA_VIEWPORT.md) in `assets/js/media-viewport.js`;
+- optional [media viewer and gallery](MEDIA_VIEWER.md) in `assets/js/media-viewer.js`, including the viewport runtime, and the isolated gallery fixture in `site/assets/js/media-viewer-demo.min.js`;
 - standalone `assets/js/darkmode.js` and bootstrap
   `assets/js/dependency-loader.js`.
 
