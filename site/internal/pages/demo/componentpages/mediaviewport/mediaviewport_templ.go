@@ -98,11 +98,13 @@ func mediaViewportDemoContent() templ.Component {
 }
 
 templ poster() {
-    @mediaviewport.MediaViewport(mediaviewport.Config{
-        ID: "poster", Expanded: true,
-        Src: "/assets/images/goshtoso-art.png", Alt: "Goshtoso poster",
-    })
-    @mediaviewport.MediaControls(mediaviewport.ControlsConfig{Target: "poster"})
+    <div class="grid max-h-[calc(100dvh-9rem)] min-w-0 grid-rows-[minmax(0,1fr)_auto] gap-4">
+        @mediaviewport.MediaViewport(mediaviewport.Config{
+            ID: "poster", Expanded: true, RootClass: "max-h-full",
+            Src: "/assets/images/goshtoso-art.png", Alt: "Goshtoso poster",
+        })
+        @mediaviewport.MediaControls(mediaviewport.ControlsConfig{Target: "poster"})
+    </div>
 }`).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
@@ -241,12 +243,12 @@ func poster() templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"grid min-w-0 gap-4\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"grid max-h-[calc(100dvh-9rem)] min-w-0 grid-rows-[minmax(0,1fr)_auto] gap-4\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		templ_7745c5c3_Err = mediaviewport.MediaViewport(mediaviewport.Config{
-			ID: "poster", Expanded: true,
+			ID: "poster", Expanded: true, RootClass: "max-h-full",
 			Src: "/assets/images/goshtoso-art.png", Alt: "Goshtoso poster",
 		}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {

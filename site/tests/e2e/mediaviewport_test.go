@@ -230,6 +230,17 @@ func TestMediaViewportExpandedTouch(t *testing.T) {
 	touch("touchMove", point(3, 0, -25))
 	touch("touchEnd")
 	require.InDelta(t, 25, offset()-start, 1)
+	for _, size := range []playwright.Size{{Width: 320, Height: 568}, {Width: 844, Height: 390}} {
+		require.NoError(t, page.SetViewportSize(size.Width, size.Height))
+		_, err = page.WaitForFunction(`() => {
+            const view = document.querySelector("#poster");
+            const buttons = document.querySelector('gs-media-controls[for=poster]').getBoundingClientRect();
+            return view.ready && buttons.bottom <= innerHeight && buttons.right <= innerWidth &&
+                buttons.top >= view.getBoundingClientRect().bottom;
+        }`, nil)
+		require.NoError(t, err)
+	}
+	require.NoError(t, page.SetViewportSize(390, 844))
 	require.NoError(t, page.Keyboard().Press("Escape"))
 	require.NoError(t, page.Locator("#poster-dialog").WaitFor(playwright.LocatorWaitForOptions{State: playwright.WaitForSelectorStateHidden}))
 

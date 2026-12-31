@@ -40,11 +40,13 @@ templ mediaViewportDemoContent() {
 }
 
 templ poster() {
-    @mediaviewport.MediaViewport(mediaviewport.Config{
-        ID: "poster", Expanded: true,
-        Src: "/assets/images/goshtoso-art.png", Alt: "Goshtoso poster",
-    })
-    @mediaviewport.MediaControls(mediaviewport.ControlsConfig{Target: "poster"})
+    <div class="grid max-h-[calc(100dvh-9rem)] min-w-0 grid-rows-[minmax(0,1fr)_auto] gap-4">
+        @mediaviewport.MediaViewport(mediaviewport.Config{
+            ID: "poster", Expanded: true, RootClass: "max-h-full",
+            Src: "/assets/images/goshtoso-art.png", Alt: "Goshtoso poster",
+        })
+        @mediaviewport.MediaControls(mediaviewport.ControlsConfig{Target: "poster"})
+    </div>
 }`)
         @demo.DemoSection(demo.DemoSectionProps{
             Title: "SVG diagram",
@@ -80,9 +82,9 @@ templ dialogPreview() {
 }
 
 templ poster() {
-    <div class="grid min-w-0 gap-4">
+    <div class="grid max-h-[calc(100dvh-9rem)] min-w-0 grid-rows-[minmax(0,1fr)_auto] gap-4">
         @mediaviewport.MediaViewport(mediaviewport.Config{
-            ID: "poster", Expanded: true,
+            ID: "poster", Expanded: true, RootClass: "max-h-full",
             Src: "/assets/images/goshtoso-art.png", Alt: "Goshtoso poster",
         })
         @mediaviewport.MediaControls(mediaviewport.ControlsConfig{Target: "poster"})
