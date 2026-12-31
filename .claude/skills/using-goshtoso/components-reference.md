@@ -9,7 +9,7 @@ or store mixed values through the common interface and inspect their stable
 `Kind()`. Constructor signatures, config fields, options, and rendered defaults are
 listed below. See the selected Goshtoso tag's `docs/COMPONENT_MODEL.md`.
 
-61 component packages. Each is imported by its directory path; note the
+62 component packages. Each is imported by its directory path; note the
 **package name** when it differs from the directory (e.g. `select` → `selectfield`).
 
 ## accordion
@@ -1125,6 +1125,39 @@ import "github.com/araihu/goshtoso/components/link"  // package link
 - **Appearance** — AppearanceText = "text", AppearanceButton = "button"
 - **IconPosition** — IconLeading = "leading", IconTrailing = "trailing"
 - **Size** — SizeSmall = "sm", SizeMedium = "md", SizeLarge = "lg", SizeXLarge = "xl"
+
+## mediaviewport
+
+```go
+import "github.com/araihu/goshtoso/components/mediaviewport"  // package mediaviewport
+```
+
+**Entry points:** `MediaControls(cfg ControlsConfig)` · `MediaViewport(cfg Config)`
+
+**Config**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `ID` | `string` | ID is the unique DOM id referenced by ControlsConfig.Target. |
+| `Src` | `string` | Src and Alt describe the image when Content is nil. |
+| `Alt` | `string` |  |
+| `Content` | `templ.Component` | Content takes precedence over Src and renders one img or SVG with a viewBox. The host supplies the accessible description for its content. |
+| `AriaLabel` | `string` | AriaLabel overrides the default viewport group label. |
+| `Expanded` | `bool` | Expanded enables local touch pinch and pan. Inline views leave touch to the browser. |
+| `RootClass` | `string` | RootClass and RootAttrs customize the viewport element. |
+| `RootAttrs` | `templ.Attributes` |  |
+
+**ControlsConfig**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `Target` | `string` | Target is the viewport ID without a leading hash. |
+| `HideZoom` | `bool` | HideZoom hides the zoom buttons and current percentage. |
+| `HideFit` | `bool` | HideFit hides fit, fit width, fit height and actual size. |
+| `HidePan` | `bool` | HidePan hides directional buttons. Supply an equivalent when using custom dragging. |
+| `Actions` | `templ.Component` | Actions renders host-owned controls after the built-in groups. |
+| `RootClass` | `string` | RootClass and RootAttrs customize the control group. |
+| `RootAttrs` | `templ.Attributes` |  |
 
 ## modal
 

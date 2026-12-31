@@ -444,6 +444,17 @@
       ]
     },
     {
+      "name": "mediaviewport",
+      "files": [
+        "mediaviewport_test.go"
+      ],
+      "tests": [
+        "TestMediaViewportExpandedTouch",
+        "TestMediaViewportIndependentControls",
+        "TestMediaViewportStandalone"
+      ]
+    },
+    {
       "name": "modal",
       "files": [
         "modal_coverage_test.go",

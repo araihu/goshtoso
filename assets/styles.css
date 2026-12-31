@@ -3954,6 +3954,12 @@
     -webkit-user-select: none;
     user-select: none;
   }
+  .\[--gs-media-height\:12rem\] {
+    --gs-media-height: 12rem;
+  }
+  .\[--gs-media-height\:auto\] {
+    --gs-media-height: auto;
+  }
   .\[animation-delay\:150ms\] {
     animation-delay: 150ms;
   }

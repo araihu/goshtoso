@@ -17,6 +17,7 @@ import (
 	"github.com/araihu/goshtoso/components/icon"
 	"github.com/araihu/goshtoso/components/inlinecode"
 	"github.com/araihu/goshtoso/components/kbd"
+	"github.com/araihu/goshtoso/components/mediaviewport"
 	"github.com/araihu/goshtoso/components/table"
 	"github.com/stretchr/testify/require"
 )
@@ -43,6 +44,8 @@ func displayRenderables() map[components.Kind]components.Component {
 		components.KindDependenciesMinimal: head.DependenciesMinimal(),
 		components.KindIcon:                icon.Icon(icon.Config{SpriteURL: "/sprites/ui.svg", Symbol: "check"}),
 		components.KindInlineCode:          inlinecode.InlineCode(""),
+		components.KindMediaViewport:       mediaviewport.MediaViewport(mediaviewport.Config{}),
+		components.KindMediaControls:       mediaviewport.MediaControls(mediaviewport.ControlsConfig{}),
 		components.KindKbd:                 kbd.Kbd(""),
 		components.KindTable:               table.Table(table.Config{}),
 		components.KindTableHeadContent:    table.TableHeadContent(table.Config{}),
@@ -55,7 +58,7 @@ func displayRenderables() map[components.Kind]components.Component {
 
 func TestDisplayRenderablesExposeKinds(t *testing.T) {
 	values := displayRenderables()
-	require.Len(t, values, 27)
+	require.Len(t, values, 29)
 	for want, value := range values {
 		require.Equal(t, want, value.Kind())
 	}

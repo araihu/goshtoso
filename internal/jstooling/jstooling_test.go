@@ -179,6 +179,7 @@ func TestBuildWritesDeterministicMinifiedArtifactsAndCheckDetectsDrift(t *testin
 		"site/assets/js/src/chat.js":                   `(() => { window.chatFixture = true })();`,
 		"site/assets/js/src/profile-images.js":         `(() => { window.profileImagesFixture = true })();`,
 		"site/assets/js/src/ticker-pane.js":            `(() => { window.tickerPaneFixture = true })();`,
+		"assets/js/src/media-viewport.js":              `(() => {window.mediaViewportFixture = true})();`,
 		"assets/js/src/darkmode.js":                    `document.addEventListener("alpine:init", () => window.darkFixture = true);`,
 		"assets/js/src/dependency-loader.js":           `(() => { window.loaderFixture = Promise.resolve(true) })();`,
 	}
@@ -196,8 +197,8 @@ func TestBuildWritesDeterministicMinifiedArtifactsAndCheckDetectsDrift(t *testin
 	if err != nil {
 		t.Fatalf("Build: %v", err)
 	}
-	if len(results) != 9 {
-		t.Fatalf("artifact count = %d, want 9", len(results))
+	if len(results) != 10 {
+		t.Fatalf("artifact count = %d, want 10", len(results))
 	}
 	bundle, err := os.ReadFile(filepath.Join(root, "assets", "js", "goshtoso.min.js"))
 	if err != nil {

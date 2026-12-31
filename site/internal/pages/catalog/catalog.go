@@ -271,6 +271,15 @@ var componentPages = availableComponentPages([]Entry{
 		Kinds:       []components.Kind{components.KindKbd},
 	},
 	{
+		Key:         "components/media-viewport",
+		Path:        "/components/media-viewport",
+		Title:       "Media Viewport",
+		Active:      "media-viewport",
+		Description: "Zoom and pan images and diagrams with touch, a mouse or a keyboard. Pair a viewport with independent controls inside a page or dialog.",
+		Section:     "Display",
+		Kinds:       []components.Kind{components.KindMediaViewport, components.KindMediaControls},
+	},
+	{
 		Key:         "components/schema-tree",
 		Path:        "/components/schema-tree",
 		Title:       "Schema Tree",

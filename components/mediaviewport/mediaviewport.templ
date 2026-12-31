@@ -1,0 +1,53 @@
+package mediaviewport
+
+import "github.com/araihu/goshtoso/expressions"
+
+templ viewportTemplate(cfg Config) {
+    <gs-media-viewport
+        id={ cfg.ID } role="group" aria-label={ cfg.AriaLabel } tabindex="0"
+        class={ cfg.RootClass }
+        if cfg.Expanded { expanded }
+        { cfg.RootAttrs... }
+    >
+        if cfg.Content != nil {
+            @cfg.Content
+        } else if cfg.Src != "" {
+            <img src={ cfg.Src } alt={ cfg.Alt } draggable="false"/>
+        }
+    </gs-media-viewport>
+}
+
+templ control(target, action, label, caption string) {
+    <button type="button" data-media-action={ action } aria-controls={ target } aria-label={ label } title={ label } disabled>{ caption }</button>
+}
+
+templ controlsTemplate(cfg ControlsConfig, labels expressions.MediaViewport) {
+    <gs-media-controls for={ cfg.Target } role="group" aria-label={ labels.ControlsAriaLabel } class={ cfg.RootClass } { cfg.RootAttrs... }>
+        if !cfg.HideZoom {
+            <span data-media-group>
+                @control(cfg.Target, "out", labels.ZoomOutAriaLabel, "−")
+                <output data-media-scale aria-label={ labels.ZoomLevelAriaLabel } aria-live="off"></output>
+                @control(cfg.Target, "in", labels.ZoomInAriaLabel, "+")
+            </span>
+        }
+        if !cfg.HideFit {
+            <span data-media-group>
+                @control(cfg.Target, "fit", labels.FitLabel, labels.FitLabel)
+                @control(cfg.Target, "width", labels.WidthLabel, labels.WidthLabel)
+                @control(cfg.Target, "height", labels.HeightLabel, labels.HeightLabel)
+                @control(cfg.Target, "actual", labels.ActualSizeAriaLabel, "1:1")
+            </span>
+        }
+        if !cfg.HidePan {
+            <span data-media-group>
+                @control(cfg.Target, "left", labels.PanLeftAriaLabel, "←")
+                @control(cfg.Target, "up", labels.PanUpAriaLabel, "↑")
+                @control(cfg.Target, "down", labels.PanDownAriaLabel, "↓")
+                @control(cfg.Target, "right", labels.PanRightAriaLabel, "→")
+            </span>
+        }
+        if cfg.Actions != nil {
+            @cfg.Actions
+        }
+    </gs-media-controls>
+}

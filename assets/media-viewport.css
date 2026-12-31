@@ -1,0 +1,102 @@
+/* Scoped to the optional light-DOM elements, including standalone documents. */
+gs-media-viewport {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: var(--gs-media-height, min(60dvh, 35rem));
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overflow-anchor: none;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  direction: ltr;
+  isolation: isolate;
+}
+
+gs-media-viewport[expanded][data-ready] {
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+gs-media-viewport > :is(img, svg) {
+  display: block;
+  flex: none;
+  margin: auto;
+  width: var(--gs-media-width, auto) !important;
+  height: var(--gs-media-block-size, auto) !important;
+  max-width: var(--gs-media-limit, 100%) !important;
+  max-height: var(--gs-media-limit, 100%) !important;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+gs-media-viewport[data-pan] { cursor: grab; }
+gs-media-viewport[data-dragging] { cursor: grabbing; }
+gs-media-viewport:focus-visible,
+gs-media-controls button[data-media-action]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+gs-media-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+gs-media-controls > [data-media-group] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  border-radius: var(--radius-radius, .625rem);
+}
+
+gs-media-controls > [data-media-group] > output {
+  min-width: 4.5em;
+  text-align: center;
+}
+
+gs-media-controls button[data-media-action] {
+  touch-action: manipulation;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  border-radius: inherit;
+  padding: .375rem .625rem;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+gs-media-controls button[data-media-action]:disabled {
+  opacity: .42;
+  cursor: default;
+}
+
+gs-media-controls button[data-media-action]:enabled:is(:hover, :active, [aria-pressed=true]) {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+@media print {
+  gs-media-controls { display: none; }
+  gs-media-viewport {
+    display: block;
+    height: auto;
+    overflow: visible;
+    --gs-media-width: auto !important;
+    --gs-media-block-size: auto !important;
+    --gs-media-limit: 100% !important;
+  }
+}

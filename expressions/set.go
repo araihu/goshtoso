@@ -25,6 +25,7 @@ type Set struct {
 	Dropdown        Dropdown
 	FileInput       FileInput
 	Form            Form
+	MediaViewport   MediaViewport
 	Modal           Modal
 	Navbar          Navbar
 	Pagination      Pagination
@@ -214,6 +215,36 @@ type Form struct {
 	DoneLabel string
 	// ErrorTitle defaults to "Validation failed".
 	ErrorTitle string
+}
+
+// MediaViewport supplies text for the viewport and its optional controls.
+type MediaViewport struct {
+	// ViewportAriaLabel defaults to "Media".
+	ViewportAriaLabel string
+	// ControlsAriaLabel defaults to "Media controls".
+	ControlsAriaLabel string
+	// ZoomInAriaLabel defaults to "Zoom in".
+	ZoomInAriaLabel string
+	// ZoomOutAriaLabel defaults to "Zoom out".
+	ZoomOutAriaLabel string
+	// ZoomLevelAriaLabel defaults to "Zoom level".
+	ZoomLevelAriaLabel string
+	// FitLabel defaults to "Fit".
+	FitLabel string
+	// WidthLabel defaults to "Fit width".
+	WidthLabel string
+	// HeightLabel defaults to "Fit height".
+	HeightLabel string
+	// ActualSizeAriaLabel defaults to "Actual size".
+	ActualSizeAriaLabel string
+	// PanLeftAriaLabel defaults to "Pan left".
+	PanLeftAriaLabel string
+	// PanRightAriaLabel defaults to "Pan right".
+	PanRightAriaLabel string
+	// PanUpAriaLabel defaults to "Pan up".
+	PanUpAriaLabel string
+	// PanDownAriaLabel defaults to "Pan down".
+	PanDownAriaLabel string
 }
 
 // Modal contains optional expressions for the Modal component family.
@@ -581,6 +612,21 @@ func English() Set {
 			DoneLabel:  "Done",
 			ErrorTitle: "Validation failed",
 		},
+		MediaViewport: MediaViewport{
+			ViewportAriaLabel:   "Media",
+			ControlsAriaLabel:   "Media controls",
+			ZoomInAriaLabel:     "Zoom in",
+			ZoomOutAriaLabel:    "Zoom out",
+			ZoomLevelAriaLabel:  "Zoom level",
+			FitLabel:            "Fit",
+			WidthLabel:          "Fit width",
+			HeightLabel:         "Fit height",
+			ActualSizeAriaLabel: "Actual size",
+			PanLeftAriaLabel:    "Pan left",
+			PanRightAriaLabel:   "Pan right",
+			PanUpAriaLabel:      "Pan up",
+			PanDownAriaLabel:    "Pan down",
+		},
 		Modal: Modal{
 			CloseAriaLabel:       "close modal",
 			DialogCloseAriaLabel: "Close dialog",
@@ -744,6 +790,7 @@ func Merge(base, overrides Set) Set {
 	base.Dropdown = mergeDropdown(base.Dropdown, overrides.Dropdown)
 	base.FileInput = mergeFileInput(base.FileInput, overrides.FileInput)
 	base.Form = mergeForm(base.Form, overrides.Form)
+	base.MediaViewport = mergeMediaViewport(base.MediaViewport, overrides.MediaViewport)
 	base.Modal = mergeModal(base.Modal, overrides.Modal)
 	base.Navbar = mergeNavbar(base.Navbar, overrides.Navbar)
 	base.Pagination = mergePagination(base.Pagination, overrides.Pagination)
@@ -978,6 +1025,49 @@ func mergeForm(base, overrides Form) Form {
 	}
 	if overrides.ErrorTitle != "" {
 		base.ErrorTitle = overrides.ErrorTitle
+	}
+	return base
+}
+
+func mergeMediaViewport(base, overrides MediaViewport) MediaViewport {
+	if overrides.ViewportAriaLabel != "" {
+		base.ViewportAriaLabel = overrides.ViewportAriaLabel
+	}
+	if overrides.ControlsAriaLabel != "" {
+		base.ControlsAriaLabel = overrides.ControlsAriaLabel
+	}
+	if overrides.ZoomInAriaLabel != "" {
+		base.ZoomInAriaLabel = overrides.ZoomInAriaLabel
+	}
+	if overrides.ZoomOutAriaLabel != "" {
+		base.ZoomOutAriaLabel = overrides.ZoomOutAriaLabel
+	}
+	if overrides.ZoomLevelAriaLabel != "" {
+		base.ZoomLevelAriaLabel = overrides.ZoomLevelAriaLabel
+	}
+	if overrides.FitLabel != "" {
+		base.FitLabel = overrides.FitLabel
+	}
+	if overrides.WidthLabel != "" {
+		base.WidthLabel = overrides.WidthLabel
+	}
+	if overrides.HeightLabel != "" {
+		base.HeightLabel = overrides.HeightLabel
+	}
+	if overrides.ActualSizeAriaLabel != "" {
+		base.ActualSizeAriaLabel = overrides.ActualSizeAriaLabel
+	}
+	if overrides.PanLeftAriaLabel != "" {
+		base.PanLeftAriaLabel = overrides.PanLeftAriaLabel
+	}
+	if overrides.PanRightAriaLabel != "" {
+		base.PanRightAriaLabel = overrides.PanRightAriaLabel
+	}
+	if overrides.PanUpAriaLabel != "" {
+		base.PanUpAriaLabel = overrides.PanUpAriaLabel
+	}
+	if overrides.PanDownAriaLabel != "" {
+		base.PanDownAriaLabel = overrides.PanDownAriaLabel
 	}
 	return base
 }
