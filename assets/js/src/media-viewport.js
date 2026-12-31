@@ -163,11 +163,12 @@
       }, {capture: true, signal});
       const children = new MutationObserver(() => this.resize());
       children.observe(this, {childList: true});
-      const observer = new ResizeObserver(() => this.resize());
-      observer.observe(this);
+      const observer = typeof ResizeObserver === "function" ? new ResizeObserver(() => this.resize()) : null;
+      if (observer) observer.observe(this);
+      else window.addEventListener("resize", () => this.resize(), {signal});
       signal.addEventListener("abort", () => {
         children.disconnect();
-        observer.disconnect();
+        observer?.disconnect();
       });
       this.resize();
     }
