@@ -187,23 +187,24 @@ func playgroundHead() templ.Component {
 	})
 }
 
-func editorConfig() themeeditor.Config {
+// ThemeEditorConfig supplies the site presets for standalone and paired demos.
+func ThemeEditorConfig() themeeditor.Config {
 	initial, err := publicthemes.Preset(publicthemes.KeyAraiHu)
 	if err != nil {
 		panic(err)
 	}
-	catalog := []themeeditor.CatalogItem{}
-	for _, t := range themes.All() {
-		d, err := publicthemes.Preset(publicthemes.Key(t.Key))
+	catalog := make([]themeeditor.CatalogItem, 0, themes.Count())
+	for _, theme := range themes.All() {
+		definition, err := publicthemes.Preset(publicthemes.Key(theme.Key))
 		if err != nil {
 			panic(err)
 		}
-		catalog = append(catalog, themeeditor.CatalogItem{ID: string(t.Key), Label: t.Label, Definition: d})
+		catalog = append(catalog, themeeditor.CatalogItem{ID: theme.Key, Label: theme.Label, Definition: definition})
 	}
-	return themeeditor.Config{ID: "site-theme-editor", Initial: initial, Catalog: catalog, Fonts: publicthemes.DefaultFonts(), PreviewID: "theme-playground-frame", ContrastID: "site-theme-contrast"}
+	return themeeditor.Config{ID: "site-theme-editor", Initial: initial, Catalog: catalog, Fonts: publicthemes.DefaultFonts()}
 }
 
-// ThemeToolsDemo uses the same public controls and isolated frame as consumers.
+// ThemeToolsDemo pairs the draft editor with its live preview.
 func ThemeToolsDemo() templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -221,11 +222,14 @@ func ThemeToolsDemo() templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
+		editor := ThemeEditorConfig()
+		editor.PreviewID = "theme-playground-frame"
+		editor.ContrastID = "site-theme-contrast"
 		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<div class=\"grid gap-6 lg:grid-cols-2\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = themeeditor.ThemeEditor(editorConfig()).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = themeeditor.ThemeEditor(editor).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -233,11 +237,16 @@ func ThemeToolsDemo() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = themeplayground.ThemePlayground(themeplayground.Config{ID: "theme-playground-frame", Src: "/playground/theme", Title: "Interactive Goshtoso theme playground", RootClass: "h-[34rem]"}).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = themeplayground.ThemePlayground(themeplayground.Config{
+			ID:        editor.PreviewID,
+			Src:       "/playground/theme",
+			Title:     "Interactive Goshtoso theme playground",
+			RootClass: "h-[34rem]",
+		}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = themeeditor.ContrastAdvisory("site-theme-contrast").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = themeeditor.ContrastAdvisory(editor.ContrastID).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -376,7 +385,7 @@ func landingContent() templ.Component {
 		var templ_7745c5c3_Var12 string
 		templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(componentCount())
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `site/internal/pages/demo/contentpages/start/landing.templ`, Line: 167, Col: 33}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `site/internal/pages/demo/contentpages/start/landing.templ`, Line: 185, Col: 33}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
 		if templ_7745c5c3_Err != nil {
@@ -464,7 +473,7 @@ func landingContent() templ.Component {
 			var templ_7745c5c3_Var14 string
 			templ_7745c5c3_Var14, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(app.URL)).ResolveURL(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `site/internal/pages/demo/contentpages/start/landing.templ`, Line: 302, Col: 38}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `site/internal/pages/demo/contentpages/start/landing.templ`, Line: 320, Col: 38}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
 			if templ_7745c5c3_Err != nil {
@@ -499,7 +508,7 @@ func landingContent() templ.Component {
 		var templ_7745c5c3_Var15 string
 		templ_7745c5c3_Var15, templ_7745c5c3_Err = templ.JoinStringErrs(componentCount())
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `site/internal/pages/demo/contentpages/start/landing.templ`, Line: 325, Col: 25}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `site/internal/pages/demo/contentpages/start/landing.templ`, Line: 343, Col: 25}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var15))
 		if templ_7745c5c3_Err != nil {
@@ -512,7 +521,7 @@ func landingContent() templ.Component {
 		var templ_7745c5c3_Var16 string
 		templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.JoinStringErrs(themes.Count())
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `site/internal/pages/demo/contentpages/start/landing.templ`, Line: 325, Col: 58}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `site/internal/pages/demo/contentpages/start/landing.templ`, Line: 343, Col: 58}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var16))
 		if templ_7745c5c3_Err != nil {

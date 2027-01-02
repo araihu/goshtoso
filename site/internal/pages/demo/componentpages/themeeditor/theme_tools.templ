@@ -1,8 +1,83 @@
 package themeeditorpage
+
 import (
- "github.com/araihu/goshtoso/site/internal/pages/demo"
- start "github.com/araihu/goshtoso/site/internal/pages/demo/contentpages/start"
+	selectfield "github.com/araihu/goshtoso/components/select"
+	"github.com/araihu/goshtoso/components/themeplayground"
+	"github.com/araihu/goshtoso/components/toggle"
+	"github.com/araihu/goshtoso/site/internal/pages/demo"
+	start "github.com/araihu/goshtoso/site/internal/pages/demo/contentpages/start"
 )
+
 templ themeToolsContent() {
- @demo.ComponentDemo(demo.ComponentDemoProps{Title: "Theme Editor", Description: "Preview complete theme snapshots in an isolated document. The application owns saving and font storage."}, start.ThemeToolsDemo(), `@themeeditor.ThemeEditor(themeeditor.Config{ID: "editor", Initial: definition, Catalog: presets, Fonts: themes.DefaultFonts(), PreviewID: "preview"})`)
+	@demo.ComponentDemo(
+		demo.ComponentDemoProps{
+			Title:       "Theme Editor",
+			Description: "Start from a preset or import CSS. Adjust colors, fonts, and corner radius in the live preview, check contrast, then export your theme.",
+		},
+		start.ThemeToolsDemo(),
+		`@themeeditor.ThemeEditor(themeeditor.Config{
+    ID:        "site-theme-editor",
+    Initial:   definition,
+    Catalog:   presets,
+    Fonts:     themes.DefaultFonts(),
+    PreviewID: "theme-playground-frame",
+})
+@themeplayground.ThemePlayground(themeplayground.Config{
+    ID:    "theme-playground-frame",
+    Src:   "/playground/theme",
+    Title: "Live theme preview",
+})`,
+	)
+	@demo.DemoSection(
+		demo.DemoSectionProps{
+			ID:          "standalone-preview",
+			Title:       "Standalone preview",
+			Description: "Try built-in themes in Theme Playground without changing your draft or the rest of the page.",
+		},
+		playgroundPreview(),
+		`@themeplayground.ThemePlayground(themeplayground.Config{
+    ID:        "standalone-theme-frame",
+    Src:       "/playground/theme",
+    Title:     "Interactive theme preview",
+    RootClass: "h-96",
+})`,
+	)
+}
+
+// Read both controls before checking the frame so Alpine tracks changes even during navigation.
+const applyPreview = `const theme = previewTheme, dark = previewDark
+const root = $el.contentDocument?.documentElement
+if (root) {
+    root.dataset.theme = theme
+    root.classList.toggle('dark', dark)
+}`
+
+templ playgroundPreview() {
+	{{ presets := start.ThemeEditorConfig() }}
+	{{ presets.ID = "preview-theme" }}
+	<div class="w-full space-y-4" x-data="{ previewTheme: 'araihu', previewDark: false }">
+		<div class="flex flex-wrap items-end gap-4">
+			<div class="w-60 max-w-full">
+				@selectfield.Select(selectfield.Config{
+					ID:      "preview-theme",
+					Label:   "Preview theme",
+					Options: presets.PresetOptions(),
+					Alpine:  &selectfield.AlpineConfig{Model: "previewTheme"},
+				})
+			</div>
+			@toggle.Toggle(toggle.Config{
+				ID:         "preview-dark",
+				Label:      "Dark mode",
+				RootClass:  "mb-2",
+				InputAttrs: templ.Attributes{"x-model": "previewDark"},
+			})
+		</div>
+		@themeplayground.ThemePlayground(themeplayground.Config{
+			ID:        "standalone-theme-frame",
+			Src:       "/playground/theme",
+			Title:     "Interactive theme preview",
+			RootClass: "h-96",
+			RootAttrs: templ.Attributes{"x-on:load": applyPreview, "x-effect": applyPreview, "loading": "lazy"},
+		})
+	</div>
 }
