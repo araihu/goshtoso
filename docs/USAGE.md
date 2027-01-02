@@ -610,7 +610,7 @@ so trailing buttons are never nested inside a clickable row. Avoid adding
 
 All components are imported from `github.com/araihu/goshtoso/components/<name>`.
 The public surface has 63 public component packages and 94 renderable primitives;
-the demo catalog has 59 documentation pages.
+the demo catalog has 58 documentation pages.
 Run the demo server (`go run ./site/cmd/server`) or visit
 [goshtoso.araihu.com](https://goshtoso.araihu.com/) for interactive examples,
 configuration previews, and API tables.

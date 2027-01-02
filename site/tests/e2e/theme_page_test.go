@@ -395,3 +395,35 @@ func TestThemePage_ContrastLivesBesidePreview(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, true, beside)
 }
+
+func TestThemePlaygroundRedirectAndIndependentPreview(t *testing.T) {
+	page := newIsolatedPage(t)
+	useLocalGoogleFontFixture(t, page)
+	failures := watchPageFailures(page)
+	_, err := page.Goto(baseURL + "/components/theme-playground")
+	require.NoError(t, err)
+	require.Equal(t, baseURL+"/components/theme-editor#standalone-preview", page.URL())
+	require.NoError(t, page.Locator("#standalone-preview").WaitFor())
+	require.Zero(t, mustLocatorCount(t, page.Locator(`a[href="/components/theme-playground"]`)))
+	waitForThemeEditor(t, page)
+	waitForPreview := func(theme string, dark bool) {
+		t.Helper()
+		_, err := page.WaitForFunction(`([theme, dark]) => {
+			const root = document.querySelector('#standalone-theme-frame')?.contentDocument?.documentElement
+			return root?.dataset.theme === theme && root.classList.contains('dark') === dark
+		}`, []any{theme, dark})
+		require.NoError(t, err)
+	}
+	waitForPreview("araihu", false)
+	draft := editorDefinition(t, page)
+	require.NoError(t, page.Locator("#preview-theme-trigger").Click())
+	require.NoError(t, page.Locator("#preview-theme-listbox").GetByRole("option", playwright.LocatorGetByRoleOptions{Name: "Minimal", Exact: new(true)}).Click())
+	waitForPreview("minimal", false)
+	require.NoError(t, page.Locator(`label[for="preview-dark"]`).Click())
+	waitForPreview("minimal", true)
+	require.Equal(t, draft, editorDefinition(t, page))
+	require.NoError(t, page.FrameLocator("#theme-playground-frame").Locator("html[data-theme=custom]:not(.dark)").WaitFor())
+	choosePreviewPreset(t, page, "dracula")
+	waitForPreview("minimal", true)
+	failures.RequireEmpty(t)
+}

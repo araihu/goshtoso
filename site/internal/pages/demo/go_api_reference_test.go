@@ -12,10 +12,10 @@ import (
 func TestComponentGoAPIReferenceUsesExactPackageAndBuildVersion(t *testing.T) {
 	reference := componentGoAPIReferenceData("schema-form")
 
-	require.Equal(t, "github.com/araihu/goshtoso/components/schemaform", reference.PackagePath)
+	require.Equal(t, "github.com/araihu/goshtoso/components/schemaform", reference.Packages[0].Path)
 	require.Equal(t, "development", reference.Version)
 	require.False(t, reference.Versioned)
-	require.Empty(t, reference.URL)
+	require.Empty(t, reference.Packages[0].URL)
 }
 
 func TestNewGoAPIReferenceBuildsExactVersionedURL(t *testing.T) {
@@ -29,7 +29,7 @@ func TestNewGoAPIReferenceBuildsExactVersionedURL(t *testing.T) {
 	require.Equal(
 		t,
 		"https://pkg.go.dev/github.com/araihu/goshtoso@v0.0.12/components/schemaform",
-		reference.URL,
+		reference.Packages[0].URL,
 	)
 }
 
@@ -43,7 +43,7 @@ func TestGoModuleVersionPatternAcceptsReleaseAndPrereleaseVersions(t *testing.T)
 }
 
 func TestComponentGoAPIReferenceIgnoresNonComponentPages(t *testing.T) {
-	require.Empty(t, componentGoAPIReferenceData("theme").PackagePath)
+	require.Empty(t, componentGoAPIReferenceData("theme").Packages)
 }
 
 func TestComponentGoAPIReferenceDoesNotLinkDevelopmentBuilds(t *testing.T) {
@@ -55,4 +55,15 @@ func TestComponentGoAPIReferenceDoesNotLinkDevelopmentBuilds(t *testing.T) {
 	require.Contains(t, html, `data-go-api-development`)
 	require.NotContains(t, html, `data-go-api-link`)
 	require.NotContains(t, html, `href="https://pkg.go.dev/`)
+}
+
+func TestThemeEditorDocumentsBothPackages(t *testing.T) {
+	entry, ok := catalog.LookupActive("theme-editor")
+	require.True(t, ok)
+	reference := newGoAPIReference(entry, "v0.0.12")
+	require.Len(t, reference.Packages, 2)
+	for i, name := range []string{"themeeditor", "themeplayground"} {
+		require.Equal(t, name, reference.Packages[i].Name)
+		require.Equal(t, "https://pkg.go.dev/github.com/araihu/goshtoso@v0.0.12/components/"+name, reference.Packages[i].URL)
+	}
 }

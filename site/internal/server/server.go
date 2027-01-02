@@ -238,6 +238,10 @@ func (s *Server) handleComponent(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	componentName, _, _ := strings.Cut(path, "/")
+	if componentName == "theme-playground" {
+		http.Redirect(w, r, "/components/theme-editor#standalone-preview", http.StatusMovedPermanently)
+		return
+	}
 	if componentName == "form-validation" {
 		http.Redirect(w, r, "/form#server-side-validation", http.StatusMovedPermanently)
 		return

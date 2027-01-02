@@ -10,6 +10,9 @@ import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
 import (
+	selectfield "github.com/araihu/goshtoso/components/select"
+	"github.com/araihu/goshtoso/components/themeplayground"
+	"github.com/araihu/goshtoso/components/toggle"
 	"github.com/araihu/goshtoso/site/internal/pages/demo"
 	start "github.com/araihu/goshtoso/site/internal/pages/demo/contentpages/start"
 )
@@ -31,7 +34,117 @@ func themeToolsContent() templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = demo.ComponentDemo(demo.ComponentDemoProps{Title: "Theme Editor", Description: "Preview complete theme snapshots in an isolated document. The application owns saving and font storage."}, start.ThemeToolsDemo(), `@themeeditor.ThemeEditor(themeeditor.Config{ID: "editor", Initial: definition, Catalog: presets, Fonts: themes.DefaultFonts(), PreviewID: "preview"})`).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = demo.ComponentDemo(
+			demo.ComponentDemoProps{
+				Title:       "Theme Editor",
+				Description: "Start from a preset or import CSS. Adjust colors, fonts, and corner radius in the live preview, check contrast, then export your theme.",
+			},
+			start.ThemeToolsDemo(),
+			`@themeeditor.ThemeEditor(themeeditor.Config{
+    ID:        "site-theme-editor",
+    Initial:   definition,
+    Catalog:   presets,
+    Fonts:     themes.DefaultFonts(),
+    PreviewID: "theme-playground-frame",
+})
+@themeplayground.ThemePlayground(themeplayground.Config{
+    ID:    "theme-playground-frame",
+    Src:   "/playground/theme",
+    Title: "Live theme preview",
+})`,
+		).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = demo.DemoSection(
+			demo.DemoSectionProps{
+				ID:          "standalone-preview",
+				Title:       "Standalone preview",
+				Description: "Try built-in themes in Theme Playground without changing your draft or the rest of the page.",
+			},
+			playgroundPreview(),
+			`@themeplayground.ThemePlayground(themeplayground.Config{
+    ID:        "standalone-theme-frame",
+    Src:       "/playground/theme",
+    Title:     "Interactive theme preview",
+    RootClass: "h-96",
+})`,
+		).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		return nil
+	})
+}
+
+// Read both controls before checking the frame so Alpine tracks changes even during navigation.
+const applyPreview = `const theme = previewTheme, dark = previewDark
+const root = $el.contentDocument?.documentElement
+if (root) {
+    root.dataset.theme = theme
+    root.classList.toggle('dark', dark)
+}`
+
+func playgroundPreview() templ.Component {
+	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
+			return templ_7745c5c3_CtxErr
+		}
+		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+		if !templ_7745c5c3_IsBuffer {
+			defer func() {
+				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err == nil {
+					templ_7745c5c3_Err = templ_7745c5c3_BufErr
+				}
+			}()
+		}
+		ctx = templ.InitializeContext(ctx)
+		ctx = templ.ClearChildren(ctx)
+		presets := start.ThemeEditorConfig()
+		presets.ID = "preview-theme"
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"w-full space-y-4\" x-data=\"{ previewTheme: 'araihu', previewDark: false }\"><div class=\"flex flex-wrap items-end gap-4\"><div class=\"w-60 max-w-full\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = selectfield.Select(selectfield.Config{
+			ID:      "preview-theme",
+			Label:   "Preview theme",
+			Options: presets.PresetOptions(),
+			Alpine:  &selectfield.AlpineConfig{Model: "previewTheme"},
+		}).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</div>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = toggle.Toggle(toggle.Config{
+			ID:         "preview-dark",
+			Label:      "Dark mode",
+			RootClass:  "mb-2",
+			InputAttrs: templ.Attributes{"x-model": "previewDark"},
+		}).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</div>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = themeplayground.ThemePlayground(themeplayground.Config{
+			ID:        "standalone-theme-frame",
+			Src:       "/playground/theme",
+			Title:     "Interactive theme preview",
+			RootClass: "h-96",
+			RootAttrs: templ.Attributes{"x-on:load": applyPreview, "x-effect": applyPreview, "loading": "lazy"},
+		}).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

@@ -100,7 +100,7 @@ func TestAllComponentDocsFragmentNavigation(t *testing.T) {
 		// covered by icon_test.go rather than this core-family traversal.
 		return entry.Active == "app-shell" || entry.Active == "icon"
 	})
-	require.Len(t, entries, 57)
+	require.Len(t, entries, 56)
 
 	page := newPage(t, sharedBrowser)
 	useLocalGoogleFontFixture(t, page)
@@ -281,8 +281,9 @@ func requireComponentDocsDestination(
 	require.NoError(t, err)
 	require.Equal(t, true, runtimesReady)
 
-	if entry.Active == "theme-editor" || entry.Active == "theme-playground" {
+	if entry.Active == "theme-editor" {
 		waitForThemeEditor(t, page)
+		require.Equal(t, 2, mustLocatorCount(t, page.Locator("[data-theme-playground]")))
 		require.NoError(t, page.FrameLocator("#theme-playground-frame").Locator("#home-table").ScrollIntoViewIfNeeded())
 		_, err := page.WaitForFunction(`()=>{const frame=document.querySelector('#theme-playground-frame')?.contentDocument;return frame?.documentElement.dataset.theme==='custom'&&frame.fonts.status==='loaded'&&frame.querySelector('#home-table-tbody')?.textContent.includes('Sarah Adams');}`, nil)
 		require.NoError(t, err)

@@ -203,12 +203,14 @@ func requireComponentGoAPILink(t *testing.T, page playwright.Page, entry catalog
 		require.Equal(t, 1, mustLocatorCount(t, reference.Locator("[data-go-api-development]")))
 		return
 	}
-	require.Equal(t, 1, mustLocatorCount(t, link))
-	href, err := link.GetAttribute("href")
-	require.NoError(t, err)
-	require.Equal(t, entry.GoDocsURL(goshtosoDocsVersion), href)
-	require.Equal(t, "_blank", mustAttribute(t, link, "target"))
-	require.Equal(t, "noopener noreferrer", mustAttribute(t, link, "rel"))
+	paths := entry.GoPackagePaths()
+	require.Equal(t, len(paths), mustLocatorCount(t, link))
+	for i, packagePath := range paths {
+		api := link.Nth(i)
+		require.Equal(t, catalog.GoDocsURL(packagePath, goshtosoDocsVersion), mustAttribute(t, api, "href"))
+		require.Equal(t, "_blank", mustAttribute(t, api, "target"))
+		require.Equal(t, "noopener noreferrer", mustAttribute(t, api, "rel"))
+	}
 }
 
 func mustLocatorCount(t *testing.T, locator playwright.Locator) int {

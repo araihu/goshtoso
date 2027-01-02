@@ -91,6 +91,8 @@ func TestComponentSearchEntriesUseCatalogDescriptions(t *testing.T) {
 		require.Equal(t, page.Section, item.section)
 	}
 
+	require.NotContains(t, byHref, "/components/theme-playground")
+	require.Contains(t, byHref["/components/theme-editor"].description, "Theme Playground")
 	_, hasExamples := byHref["/examples/todo"]
 	require.True(t, hasExamples, "non-component example search entries must remain")
 	_, hasDocs := byHref["/getting-started"]
