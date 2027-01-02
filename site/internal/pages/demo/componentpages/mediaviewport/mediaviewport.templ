@@ -1,0 +1,119 @@
+package mediaviewportpage
+
+import (
+    "github.com/araihu/goshtoso/components/button"
+    "github.com/araihu/goshtoso/components/mediaviewport"
+    "github.com/araihu/goshtoso/components/modal"
+    "github.com/araihu/goshtoso/site/internal/pages/demo"
+)
+
+templ mediaViewportDemoContent() {
+    <div id="media-viewport-fragment">
+        <link rel="stylesheet" href={ mediaviewport.StylesURL }/>
+        <script defer src={ mediaviewport.ScriptURL }></script>
+        @demo.ComponentDemo(demo.ComponentDemoProps{
+            Title: "Media Viewport",
+            Description: "Explore a picture with the zoom controls, Ctrl + wheel or the + and − keys. Drag or use the arrows to pan. Press 0 to fit the whole picture.",
+        }, inlinePreview(), `<link rel="stylesheet" href={ mediaviewport.StylesURL }/>
+<script defer src={ mediaviewport.ScriptURL }></script>
+@mediaviewport.MediaViewport(mediaviewport.Config{
+    ID: "painting", Src: "/assets/images/carousel/slide-1.webp",
+    Alt: "Abstract waves in blue and violet", RootClass: "w-full aspect-video [--gs-media-height:auto]",
+})
+@mediaviewport.MediaControls(mediaviewport.ControlsConfig{
+    Target: "painting",
+})`)
+        @demo.ExpressionOverridesNote("MediaViewport")
+        @demo.DemoSection(demo.DemoSectionProps{
+            Title: "Touch gestures in a dialog",
+            Description: "Pinch to zoom, then lift one finger and keep dragging. The page behind the dialog stays in place.",
+        }, dialogPreview(), `templ posterPreview() {
+    @button.Button(button.WithType("button"), button.WithAlpine(&button.AlpineConfig{
+        OnClick: "$dispatch('modal:open',{id:'poster-dialog'})",
+    })) {
+        Open poster
+    }
+    @modal.Dialog(modal.DialogConfig{
+        ID: "poster-dialog", Title: "Goshtoso poster",
+        FullscreenMobile: true, Content: poster(),
+    })
+}
+
+templ poster() {
+    <div class="grid max-h-[calc(100dvh-9rem)] min-w-0 grid-rows-[minmax(0,1fr)_auto] gap-4">
+        @mediaviewport.MediaViewport(mediaviewport.Config{
+            ID: "poster", Expanded: true, RootClass: "max-h-full",
+            Src: "/assets/images/goshtoso-art.png", Alt: "Goshtoso poster",
+        })
+        @mediaviewport.MediaControls(mediaviewport.ControlsConfig{Target: "poster"})
+    </div>
+}`)
+        @demo.DemoSection(demo.DemoSectionProps{
+            Title: "SVG diagram",
+            Description: "The diagram has its own scale. Fit width fills the available horizontal space.",
+        }, diagramPreview(), `@mediaviewport.MediaViewport(mediaviewport.Config{
+    ID: "process", Content: diagram(), AriaLabel: "Publishing process",
+})
+@mediaviewport.MediaControls(mediaviewport.ControlsConfig{
+    Target: "process", HideZoom: true,
+})`)
+    </div>
+}
+
+templ inlinePreview() {
+    <div id="media-inline-preview" class="grid w-full min-w-0 gap-4">
+        @mediaviewport.MediaViewport(mediaviewport.Config{
+            ID: "painting", Src: "/assets/images/carousel/slide-1.webp",
+            Alt: "Abstract waves in blue and violet", RootClass: "w-full aspect-video [--gs-media-height:auto]",
+        })
+        @mediaviewport.MediaControls(mediaviewport.ControlsConfig{Target: "painting"})
+    </div>
+}
+
+templ dialogPreview() {
+    <div id="media-dialog-preview">
+        @button.Button(button.WithType("button"), button.WithAlpine(&button.AlpineConfig{OnClick:"$dispatch('modal:open',{id:'poster-dialog'})"})) {
+            Open poster
+        }
+        @modal.Dialog(modal.DialogConfig{
+            ID: "poster-dialog", Title: "Goshtoso poster", FullscreenMobile: true, Content: poster(),
+        })
+    </div>
+}
+
+templ poster() {
+    <div class="grid max-h-[calc(100dvh-9rem)] min-w-0 grid-rows-[minmax(0,1fr)_auto] gap-4">
+        @mediaviewport.MediaViewport(mediaviewport.Config{
+            ID: "poster", Expanded: true, RootClass: "max-h-full",
+            Src: "/assets/images/goshtoso-art.png", Alt: "Goshtoso poster",
+        })
+        @mediaviewport.MediaControls(mediaviewport.ControlsConfig{Target: "poster"})
+    </div>
+}
+
+templ diagramPreview() {
+    <div id="media-diagram-preview" class="grid w-full min-w-0 gap-4">
+        @mediaviewport.MediaViewport(mediaviewport.Config{
+            ID: "process", Content: diagram(), AriaLabel: "Publishing process",
+            RootClass: "[--gs-media-height:12rem]",
+        })
+        @mediaviewport.MediaControls(mediaviewport.ControlsConfig{Target: "process", HideZoom: true})
+    </div>
+}
+
+templ diagram() {
+    <svg viewBox="0 0 720 156" role="img" aria-label="Draft, review, then publish">
+        <g stroke="currentColor" fill="none" stroke-width="2">
+            <rect x="4" y="34" width="176" height="88" rx="16"/>
+            <path d="M180 78h90m-10-10 10 10-10 10"/>
+            <rect x="272" y="34" width="176" height="88" rx="16"/>
+            <path d="M448 78h90m-10-10 10 10-10 10"/>
+            <rect x="540" y="34" width="176" height="88" rx="16"/>
+        </g>
+        <g fill="currentColor" text-anchor="middle" font-size="24">
+            <text x="92" y="86">Draft</text>
+            <text x="360" y="86">Review</text>
+            <text x="628" y="86">Publish</text>
+        </g>
+    </svg>
+}

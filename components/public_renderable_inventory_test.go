@@ -20,7 +20,7 @@ import (
 )
 
 func TestPublicRenderableInventoryMatchesAllKinds(t *testing.T) {
-	got := make([]components.Kind, 0, 90)
+	got := make([]components.Kind, 0, 92)
 	for _, inventory := range publicRenderableInventories() {
 		for want, value := range inventory {
 			require.Equal(t, want, value.Kind())
@@ -29,7 +29,7 @@ func TestPublicRenderableInventoryMatchesAllKinds(t *testing.T) {
 	}
 
 	require.ElementsMatch(t, components.AllKinds(), got)
-	require.Len(t, got, 90)
+	require.Len(t, got, 92)
 	require.Len(t, got, len(components.AllKinds()))
 }
 
@@ -57,6 +57,8 @@ func TestPublicFunctionSurfaceMatchesContract(t *testing.T) {
 		"button.Button":                   {},
 		"card.Card":                       {},
 		"carousel.Carousel":               {},
+		"mediaviewport.MediaViewport":     {},
+		"mediaviewport.MediaControls":     {},
 		"carousel.CardCarousel":           {},
 		"chatbubble.ChatBubble":           {},
 		"chatbubble.TypingIndicator":      {},
@@ -200,15 +202,17 @@ func TestPublicFunctionSurfaceMatchesContract(t *testing.T) {
 	}
 
 	allowedMethods := map[string]struct{}{
-		"layout.Instance.WithContentDrag":      {},
-		"layout.Instance.WithExpressions":      {},
-		"layout.ValidationError.Error":         {},
-		"schematree.Instance.WithExpressions":  {},
-		"modal.DialogInstance.WithExpressions": {},
-		"appshell.Instance.WithExpressions":    {},
-		"avatar.Instance.WithExpressions":      {},
-		"avatar.StackInstance.WithExpressions": {},
-		"emptystate.Instance.WithExpressions":  {},
+		"layout.Instance.WithContentDrag":                {},
+		"layout.Instance.WithExpressions":                {},
+		"layout.ValidationError.Error":                   {},
+		"schematree.Instance.WithExpressions":            {},
+		"mediaviewport.Instance.WithExpressions":         {},
+		"mediaviewport.ControlsInstance.WithExpressions": {},
+		"modal.DialogInstance.WithExpressions":           {},
+		"appshell.Instance.WithExpressions":              {},
+		"avatar.Instance.WithExpressions":                {},
+		"avatar.StackInstance.WithExpressions":           {},
+		"emptystate.Instance.WithExpressions":            {},
 
 		"actiongroup.Instance.WithExpressions":               {},
 		"alert.Instance.WithExpressions":                     {},
@@ -477,7 +481,7 @@ func allowedRenderableMethods(t *testing.T) map[string]struct{} {
 			methods[receiver+".Render"] = struct{}{}
 		}
 	}
-	require.Len(t, methods, 180)
+	require.Len(t, methods, 184)
 	return methods
 }
 

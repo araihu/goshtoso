@@ -1192,6 +1192,9 @@
   .max-h-\[720px\] {
     max-height: 720px;
   }
+  .max-h-\[calc\(100dvh-9rem\)\] {
+    max-height: calc(100dvh - 9rem);
+  }
   .max-h-\[min\(28rem\,calc\(100vh-12rem\)\)\] {
     max-height: min(28rem, calc(100vh - 12rem));
   }
@@ -1665,6 +1668,9 @@
   }
   .grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid-rows-\[minmax\(0\,1fr\)_auto\] {
+    grid-template-rows: minmax(0,1fr) auto;
   }
   .flex-col {
     flex-direction: column;
@@ -3953,6 +3959,12 @@
   .select-none {
     -webkit-user-select: none;
     user-select: none;
+  }
+  .\[--gs-media-height\:12rem\] {
+    --gs-media-height: 12rem;
+  }
+  .\[--gs-media-height\:auto\] {
+    --gs-media-height: auto;
   }
   .\[animation-delay\:150ms\] {
     animation-delay: 150ms;

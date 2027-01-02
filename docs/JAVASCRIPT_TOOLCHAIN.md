@@ -32,6 +32,7 @@ go run ./cmd/jslint -inventory
   `theme-page`, in that fixed order;
 - compatibility builds at `assets/js/combobox.js` (keyboard plus client-mode
   selection) and `assets/js/action-group.js`;
+- optional standalone [media viewport](MEDIA_VIEWPORT.md) in `assets/js/media-viewport.js`;
 - standalone `assets/js/darkmode.js` and bootstrap
   `assets/js/dependency-loader.js`.
 

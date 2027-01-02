@@ -453,6 +453,78 @@
       },
       "type": "object"
     },
+    "MediaViewport": {
+      "additionalProperties": false,
+      "description": "MediaViewport expressions. Omitted or empty fields inherit defaults.",
+      "properties": {
+        "ActualSizeAriaLabel": {
+          "default": "Actual size",
+          "description": "ActualSizeAriaLabel defaults to \"Actual size\".",
+          "type": "string"
+        },
+        "ControlsAriaLabel": {
+          "default": "Media controls",
+          "description": "ControlsAriaLabel defaults to \"Media controls\".",
+          "type": "string"
+        },
+        "FitLabel": {
+          "default": "Fit",
+          "description": "FitLabel defaults to \"Fit\".",
+          "type": "string"
+        },
+        "HeightLabel": {
+          "default": "Fit height",
+          "description": "HeightLabel defaults to \"Fit height\".",
+          "type": "string"
+        },
+        "PanDownAriaLabel": {
+          "default": "Pan down",
+          "description": "PanDownAriaLabel defaults to \"Pan down\".",
+          "type": "string"
+        },
+        "PanLeftAriaLabel": {
+          "default": "Pan left",
+          "description": "PanLeftAriaLabel defaults to \"Pan left\".",
+          "type": "string"
+        },
+        "PanRightAriaLabel": {
+          "default": "Pan right",
+          "description": "PanRightAriaLabel defaults to \"Pan right\".",
+          "type": "string"
+        },
+        "PanUpAriaLabel": {
+          "default": "Pan up",
+          "description": "PanUpAriaLabel defaults to \"Pan up\".",
+          "type": "string"
+        },
+        "ViewportAriaLabel": {
+          "default": "Media",
+          "description": "ViewportAriaLabel defaults to \"Media\".",
+          "type": "string"
+        },
+        "WidthLabel": {
+          "default": "Fit width",
+          "description": "WidthLabel defaults to \"Fit width\".",
+          "type": "string"
+        },
+        "ZoomInAriaLabel": {
+          "default": "Zoom in",
+          "description": "ZoomInAriaLabel defaults to \"Zoom in\".",
+          "type": "string"
+        },
+        "ZoomLevelAriaLabel": {
+          "default": "Zoom level",
+          "description": "ZoomLevelAriaLabel defaults to \"Zoom level\".",
+          "type": "string"
+        },
+        "ZoomOutAriaLabel": {
+          "default": "Zoom out",
+          "description": "ZoomOutAriaLabel defaults to \"Zoom out\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "Modal": {
       "additionalProperties": false,
       "description": "Modal expressions. Omitted or empty fields inherit defaults.",

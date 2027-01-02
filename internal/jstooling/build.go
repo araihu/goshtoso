@@ -36,6 +36,7 @@ var defaultArtifacts = []artifact{
 	},
 	{output: "assets/js/action-group.js", inputs: []string{"assets/js/src/action-group.js"}},
 	{output: "assets/js/code-block.js", inputs: []string{"assets/js/src/components/code-block.js"}},
+	{output: "assets/js/media-viewport.js", inputs: []string{"assets/js/src/media-viewport.js"}},
 	{output: "assets/js/darkmode.js", inputs: []string{"assets/js/src/darkmode.js"}},
 	{output: "assets/js/dependency-loader.js", inputs: []string{"assets/js/src/dependency-loader.js"}},
 	{
@@ -148,7 +149,7 @@ func buildArtifact(root string, spec artifact) ([]byte, error) {
 	result := api.Transform(combined.String(), api.TransformOptions{
 		Charset:           api.CharsetUTF8,
 		Format:            api.FormatIIFE,
-		LegalComments:     api.LegalCommentsNone,
+		LegalComments:     api.LegalCommentsEndOfFile,
 		Loader:            api.LoaderJS,
 		LogLevel:          api.LogLevelSilent,
 		MinifyIdentifiers: true,

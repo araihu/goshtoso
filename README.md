@@ -27,7 +27,7 @@ dependencies and render most HTML on the server.
 
 ## Highlights
 
-- **61 public component packages**, **57 documentation pages**, and **90 renderable primitives**
+- **62 public component packages**, **58 documentation pages**, and **92 renderable primitives**
   for composition, forms, navigation, overlays, data
   display, feedback, layout, and richer inputs.
 - **Server-rendered by default** with HTMX-friendly markup and Alpine.js where
