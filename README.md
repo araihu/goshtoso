@@ -401,21 +401,3 @@ HTML/Alpine.js examples into an importable Go component library.
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-## Site deployment
-
-The documentation site at [goshtoso.araihu.com](https://goshtoso.araihu.com)
-runs on Cloudflare Workers with bundled Go WASM, Static Assets, and SQLite
-Durable Objects. Every verified `main` revision deploys automatically after
-Required CI succeeds. Superseded revisions are skipped, including old reruns.
-The workflow uses features available on Workers Free and does not change the
-account plan. See [site deployment and credentials](site/README.md#automatic-deployment).
-
-GHCR image publication and the homelab rollout have been retired. The Dockerfile
-and restricted-runtime checks remain available for running the optional native
-server; they do not publish an image or change production:
-
-```bash
-docker build --platform linux/amd64 -t goshtoso-site:test .
-scripts/check-site-image goshtoso-site:test
-```
