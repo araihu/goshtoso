@@ -2,6 +2,17 @@
 
 All notable changes to Goshtoso are documented in this file.
 
+## [v0.6.6] - 2027-01-02
+
+### Added
+
+- Use `MediaViewport` and `MediaControls` to zoom, pan and fit images or SVG diagrams. Inline content keeps normal page scrolling. Expanded views support pinch, drag and double-tap.
+- `MediaViewer` can open its own dialog or use an application dialog. `MediaGallery` adds thumbnail navigation, keyboard shortcuts, swipes and pagination. Applications supply stable item keys and load more items on request.
+
+### Upgrading
+
+- Existing views need no changes. For the new components, serve the optional viewer or viewport CSS and JavaScript from the same version. The viewer script includes the viewport runtime. Keep both stylesheets together because `media-viewer.css` imports `media-viewport.css`. Tailwind CSS remains at 4.3.3.
+
 ## [v0.6.5] - 2026-12-29
 
 ### Added
