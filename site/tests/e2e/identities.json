@@ -444,6 +444,21 @@
       ]
     },
     {
+      "name": "mediaviewer",
+      "files": [
+        "mediaviewer_test.go"
+      ],
+      "tests": [
+        "TestMediaGalleryPaging",
+        "TestMediaGallerySelectionRace",
+        "TestMediaViewerFullscreenAndResize",
+        "TestMediaViewerKeyboardAndOwnership",
+        "TestMediaViewerStandalone",
+        "TestMediaViewerTouch",
+        "TestMediaViewerZoomTargets"
+      ]
+    },
+    {
       "name": "mediaviewport",
       "files": [
         "mediaviewport_test.go"

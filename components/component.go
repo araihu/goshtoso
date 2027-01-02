@@ -58,6 +58,8 @@ const (
 	KindDependenciesMinimal    Kind = "dependencies-minimal"
 	KindKbd                    Kind = "kbd"
 	KindLink                   Kind = "link"
+	KindMediaViewer            Kind = "media-viewer"
+	KindMediaGallery           Kind = "media-gallery"
 	KindMediaViewport          Kind = "media-viewport"
 	KindMediaControls          Kind = "media-controls"
 	KindModal                  Kind = "modal"
@@ -152,6 +154,8 @@ var allKinds = []Kind{
 	KindDependenciesMinimal,
 	KindKbd,
 	KindLink,
+	KindMediaViewer,
+	KindMediaGallery,
 	KindMediaViewport,
 	KindMediaControls,
 	KindModal,

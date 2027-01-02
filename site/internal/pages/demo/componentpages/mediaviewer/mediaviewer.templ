@@ -1,0 +1,121 @@
+package mediaviewerpage
+
+import (
+    "github.com/araihu/goshtoso/components/button"
+    "github.com/araihu/goshtoso/components/mediaviewer"
+    "github.com/araihu/goshtoso/site/internal/pages/demo"
+)
+
+templ mediaViewerDemoContent() {
+    <gs-viewer-examples id="media-viewer-fragment" class="block">
+        <link rel="stylesheet" href={ mediaviewer.StylesURL }/>
+        <script defer src={ mediaviewer.ScriptURL }></script>
+        <script defer src="/site-assets/js/media-viewer-demo.min.js"></script>
+        @demo.ComponentDemo(demo.ComponentDemoProps{
+            Title: "Media Viewer",
+            Description: "Expand a picture and swipe to browse. Pinch or double-tap to zoom, then drag to explore. Tap once to hide the controls or pull down to close.",
+        }, galleryPreview(), `<link rel="stylesheet" href={ mediaviewer.StylesURL }/>
+<script defer src={ mediaviewer.ScriptURL }></script>
+@mediaviewer.MediaGallery(mediaviewer.GalleryConfig{
+    Viewer: mediaviewer.Config{ID: "colors", AriaLabel: "Color studies"},
+    SelectedKey: "amber",
+    Items: []mediaviewer.Item{
+        {Key: "blue", Src: "/blue.webp", Thumbnail: "/blue-small.webp", Alt: "Blue waves"},
+        {Key: "amber", Src: "/amber.webp", Thumbnail: "/amber-small.webp", Alt: "Amber folds"},
+        {Key: "orchid", Src: "/orchid.webp", Thumbnail: "/orchid-small.webp", Alt: "Orchid ribbons"},
+    },
+})`)
+        @demo.ExpressionOverridesNote("MediaViewer")
+        @demo.DemoSection(demo.DemoSectionProps{
+            Title: "Single image",
+            Description: "Open the photograph and double-click a detail. Press 0 to fit the whole picture and Escape to return.",
+        }, singlePreview(), `@mediaviewer.MediaViewer(mediaviewer.Config{
+    ID: "coast", Src: "/assets/images/cards/card-img-2.webp",
+    Alt: "Houses on the hillside overlooking a harbor", Caption: "Along the coast",
+})`)
+        @demo.DemoSection(demo.DemoSectionProps{
+            Title: "Load more images",
+            Description: "Browse past the first or last picture. The first attempt to load the next picture fails so you can try again.",
+        }, pagedPreview(), `@mediaviewer.MediaGallery(mediaviewer.GalleryConfig{
+    Viewer: mediaviewer.Config{ID: "collection"},
+    Items: []mediaviewer.Item{
+        {Key: "watch", Src: "/assets/images/cards/card-img-3.webp", Alt: "Black watch"},
+    },
+    HasPrevious: true, HasNext: true,
+})`)
+        @demo.DemoSection(demo.DemoSectionProps{
+            Title: "Diagram in a dialog",
+            Description: "Zoom in on a route, then return to the map overview.",
+        }, hostPreview(), `<dialog id="route-dialog" aria-label="Route map" class="m-auto h-dvh w-full max-h-none max-w-none p-0">
+    @mediaviewer.MediaViewer(mediaviewer.Config{
+        ID: "route", HostDialog: true, Content: routeMap(), Caption: "Coastal line",
+    })
+</dialog>`)
+    </gs-viewer-examples>
+}
+
+templ galleryPreview() {
+    <div id="colors-preview" class="w-full min-w-0">
+        @mediaviewer.MediaGallery(mediaviewer.GalleryConfig{
+            Viewer: mediaviewer.Config{ID: "colors", AriaLabel: "Color studies"},
+            SelectedKey: "amber",
+            Items: []mediaviewer.Item{
+                {Key:"blue", Src:"/assets/images/carousel/slide-1.webp", Thumbnail:"/assets/images/carousel/slide-1.webp", Alt:"Blue and violet waves", Caption:"Ultramarine"},
+                {Key:"amber", Src:"/assets/images/carousel/slide-2.webp", Thumbnail:"/assets/images/carousel/slide-2.webp", Alt:"Amber and red folds", Caption:"Amber light"},
+                {Key:"orchid", Src:"/assets/images/carousel/slide-3.webp", Thumbnail:"/assets/images/carousel/slide-3.webp", Alt:"Purple and pink ribbons", Caption:"Wild orchid"},
+            },
+        })
+    </div>
+}
+
+templ singlePreview() {
+    <div id="coast-preview" class="w-full min-w-0">
+        @mediaviewer.MediaViewer(mediaviewer.Config{
+            ID:"coast", Src:"/assets/images/cards/card-img-2.webp",
+            Alt:"Houses on the hillside overlooking a harbor", Caption:"Along the coast",
+        })
+    </div>
+}
+
+templ pagedPreview() {
+    <div id="collection-preview" class="w-full min-w-0">
+        @mediaviewer.MediaGallery(mediaviewer.GalleryConfig{
+            Viewer:mediaviewer.Config{ID:"collection", AriaLabel:"Design collection"},
+            Items:[]mediaviewer.Item{
+                {Key:"watch", Src:"/assets/images/cards/card-img-3.webp", Alt:"Black watch", Caption:"Timepiece"},
+            },
+            HasPrevious:true, HasNext:true,
+        })
+    </div>
+}
+
+templ hostPreview() {
+    <div id="route-preview">
+        @button.Button(button.WithType("button"),button.WithID("open-route")) {
+            Open route map
+        }
+        <dialog id="route-dialog" aria-label="Route map" class="m-auto h-dvh w-full max-h-none max-w-none p-0">
+            @mediaviewer.MediaViewer(mediaviewer.Config{
+                ID:"route", HostDialog:true, Content:routeMap(), Caption:"Coastal line",
+            })
+        </dialog>
+    </div>
+}
+
+templ routeMap() {
+    <svg viewBox="0 0 700 320" role="img" aria-label="Coastal line from the harbor to the lighthouse">
+        <rect width="700" height="320" fill="#152735"></rect>
+        <path d="M0 262H126L254 134H405L520 20H700V320H0Z" fill="#124b60"></path>
+        <path d="M54 213H132L246 99H404L508 203H640" stroke="#54d4bd" stroke-width="12" fill="none"></path>
+        <g fill="white" stroke="#152735" stroke-width="6">
+            <circle cx="54" cy="213" r="14"/>
+            <circle cx="246" cy="99" r="14"/>
+            <circle cx="404" cy="99" r="14"/>
+            <circle cx="640" cy="203" r="14"/>
+        </g>
+        <g fill="white" font-size="22">
+            <text x="30" y="260">Harbor</text><text x="208" y="60">Market</text>
+            <text x="375" y="60">Park</text><text x="556" y="250">Lighthouse</text>
+        </g>
+    </svg>
+}

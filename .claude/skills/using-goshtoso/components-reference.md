@@ -9,7 +9,7 @@ or store mixed values through the common interface and inspect their stable
 `Kind()`. Constructor signatures, config fields, options, and rendered defaults are
 listed below. See the selected Goshtoso tag's `docs/COMPONENT_MODEL.md`.
 
-62 component packages. Each is imported by its directory path; note the
+63 component packages. Each is imported by its directory path; note the
 **package name** when it differs from the directory (e.g. `select` → `selectfield`).
 
 ## accordion
@@ -1125,6 +1125,50 @@ import "github.com/araihu/goshtoso/components/link"  // package link
 - **Appearance** — AppearanceText = "text", AppearanceButton = "button"
 - **IconPosition** — IconLeading = "leading", IconTrailing = "trailing"
 - **Size** — SizeSmall = "sm", SizeMedium = "md", SizeLarge = "lg", SizeXLarge = "xl"
+
+## mediaviewer
+
+```go
+import "github.com/araihu/goshtoso/components/mediaviewer"  // package mediaviewer
+```
+
+**Entry points:** `MediaGallery(cfg GalleryConfig)` · `MediaViewer(cfg Config)`
+
+**Config**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `ID` | `string` | ID is a unique, nonempty document ID. The viewport uses ID + "-viewport". |
+| `Src` | `string` | Src and Alt describe a single image. |
+| `Alt` | `string` |  |
+| `Content` | `templ.Component` | Content replaces Src with a host-rendered img or a named SVG with a viewBox. |
+| `Caption` | `string` | Caption appears alongside the controls. |
+| `AriaLabel` | `string` | AriaLabel names the viewer and its dialog. |
+| `HostDialog` | `bool` | HostDialog enables immersive gestures inside an application-owned dialog. The application handles gs-media-dismiss and owns focus and scrolling. |
+| `InlineOnly` | `bool` | InlineOnly omits expansion for an inline figure. HostDialog takes precedence. |
+| `Actions` | `templ.Component` | Actions supplies application-owned actions, also available while expanded. |
+| `RootClass` | `string` | RootClass and RootAttrs customize the viewer element. |
+| `RootAttrs` | `templ.Attributes` |  |
+
+**GalleryConfig**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `Viewer` | `Config` | Viewer supplies presentation and actions. The selected item supplies the image and caption. |
+| `Items` | `[]Item` | Items are ordered from previous to next. |
+| `SelectedKey` | `string` | SelectedKey defaults to the first item. |
+| `HasPrevious` | `bool` | HasPrevious and HasNext enable requests for more items at either edge. |
+| `HasNext` | `bool` |  |
+
+**Item**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `Key` | `string` | Key must be nonempty and unique in the gallery. |
+| `Src` | `string` | Src is the display image, loaded only when selected. |
+| `Alt` | `string` | Alt describes the image and names its thumbnail. |
+| `Thumbnail` | `string` | Thumbnail is optional. Missing thumbnails get a numbered button. |
+| `Caption` | `string` | Caption is plain text for this item. |
 
 ## mediaviewport
 

@@ -36,6 +36,8 @@ var defaultArtifacts = []artifact{
 	},
 	{output: "assets/js/action-group.js", inputs: []string{"assets/js/src/action-group.js"}},
 	{output: "assets/js/code-block.js", inputs: []string{"assets/js/src/components/code-block.js"}},
+	{output: "site/assets/js/media-viewer-demo.min.js", inputs: []string{"site/assets/js/src/media-viewer-demo.js"}},
+	{output: "assets/js/media-viewer.js", inputs: []string{"assets/js/src/media-viewport.js", "assets/js/src/media-viewer.js"}},
 	{output: "assets/js/media-viewport.js", inputs: []string{"assets/js/src/media-viewport.js"}},
 	{output: "assets/js/darkmode.js", inputs: []string{"assets/js/src/darkmode.js"}},
 	{output: "assets/js/dependency-loader.js", inputs: []string{"assets/js/src/dependency-loader.js"}},

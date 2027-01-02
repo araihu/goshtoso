@@ -20,7 +20,7 @@ import (
 )
 
 func TestPublicRenderableInventoryMatchesAllKinds(t *testing.T) {
-	got := make([]components.Kind, 0, 92)
+	got := make([]components.Kind, 0, 94)
 	for _, inventory := range publicRenderableInventories() {
 		for want, value := range inventory {
 			require.Equal(t, want, value.Kind())
@@ -29,7 +29,7 @@ func TestPublicRenderableInventoryMatchesAllKinds(t *testing.T) {
 	}
 
 	require.ElementsMatch(t, components.AllKinds(), got)
-	require.Len(t, got, 92)
+	require.Len(t, got, 94)
 	require.Len(t, got, len(components.AllKinds()))
 }
 
@@ -57,6 +57,8 @@ func TestPublicFunctionSurfaceMatchesContract(t *testing.T) {
 		"button.Button":                   {},
 		"card.Card":                       {},
 		"carousel.Carousel":               {},
+		"mediaviewer.MediaViewer":         {},
+		"mediaviewer.MediaGallery":        {},
 		"mediaviewport.MediaViewport":     {},
 		"mediaviewport.MediaControls":     {},
 		"carousel.CardCarousel":           {},
@@ -206,6 +208,8 @@ func TestPublicFunctionSurfaceMatchesContract(t *testing.T) {
 		"layout.Instance.WithExpressions":                {},
 		"layout.ValidationError.Error":                   {},
 		"schematree.Instance.WithExpressions":            {},
+		"mediaviewer.Instance.WithExpressions":           {},
+		"mediaviewer.GalleryInstance.WithExpressions":    {},
 		"mediaviewport.Instance.WithExpressions":         {},
 		"mediaviewport.ControlsInstance.WithExpressions": {},
 		"modal.DialogInstance.WithExpressions":           {},
@@ -481,7 +485,7 @@ func allowedRenderableMethods(t *testing.T) map[string]struct{} {
 			methods[receiver+".Render"] = struct{}{}
 		}
 	}
-	require.Len(t, methods, 184)
+	require.Len(t, methods, 188)
 	return methods
 }
 

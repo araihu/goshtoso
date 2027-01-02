@@ -453,6 +453,78 @@
       },
       "type": "object"
     },
+    "MediaViewer": {
+      "additionalProperties": false,
+      "description": "MediaViewer expressions. Omitted or empty fields inherit defaults.",
+      "properties": {
+        "CloseLabel": {
+          "default": "Close viewer",
+          "description": "CloseLabel defaults to \"Close viewer\".",
+          "type": "string"
+        },
+        "ExitFullscreenLabel": {
+          "default": "Exit fullscreen",
+          "description": "ExitFullscreenLabel defaults to \"Exit fullscreen\".",
+          "type": "string"
+        },
+        "ExpandLabel": {
+          "default": "Expand image",
+          "description": "ExpandLabel defaults to \"Expand image\".",
+          "type": "string"
+        },
+        "FullscreenLabel": {
+          "default": "Enter fullscreen",
+          "description": "FullscreenLabel defaults to \"Enter fullscreen\".",
+          "type": "string"
+        },
+        "ImageError": {
+          "default": "Could not load the image.",
+          "description": "ImageError defaults to \"Could not load the image.\".",
+          "type": "string"
+        },
+        "LoadingLabel": {
+          "default": "Loading…",
+          "description": "LoadingLabel defaults to \"Loading…\".",
+          "type": "string"
+        },
+        "NextLabel": {
+          "default": "Next image",
+          "description": "NextLabel defaults to \"Next image\".",
+          "type": "string"
+        },
+        "PageError": {
+          "default": "Could not load more images.",
+          "description": "PageError defaults to \"Could not load more images.\".",
+          "type": "string"
+        },
+        "PreviousLabel": {
+          "default": "Previous image",
+          "description": "PreviousLabel defaults to \"Previous image\".",
+          "type": "string"
+        },
+        "RetryLabel": {
+          "default": "Retry",
+          "description": "RetryLabel defaults to \"Retry\".",
+          "type": "string"
+        },
+        "ThumbnailsLabel": {
+          "default": "Choose an image",
+          "description": "ThumbnailsLabel defaults to \"Choose an image\".",
+          "type": "string"
+        },
+        "ToolsLabel": {
+          "default": "Fit and pan",
+          "description": "ToolsLabel defaults to \"Fit and pan\".",
+          "type": "string"
+        },
+        "ViewerAriaLabel": {
+          "default": "Image viewer",
+          "description": "ViewerAriaLabel defaults to \"Image viewer\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "MediaViewport": {
       "additionalProperties": false,
       "description": "MediaViewport expressions. Omitted or empty fields inherit defaults.",

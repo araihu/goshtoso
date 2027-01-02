@@ -163,11 +163,12 @@
       }, {capture: true, signal});
       const children = new MutationObserver(() => this.resize());
       children.observe(this, {childList: true});
-      const observer = new ResizeObserver(() => this.resize());
-      observer.observe(this);
+      const observer = typeof ResizeObserver === "function" ? new ResizeObserver(() => this.resize()) : null;
+      if (observer) observer.observe(this);
+      else window.addEventListener("resize", () => this.resize(), {signal});
       signal.addEventListener("abort", () => {
         children.disconnect();
-        observer.disconnect();
+        observer?.disconnect();
       });
       this.resize();
     }
@@ -234,7 +235,7 @@
       this.#remember();
     }
 
-    #apply(mode) {
+    #apply(mode, anchor) {
       this.mode = mode;
       if (!this.ready) return;
       const factors = {
@@ -243,13 +244,13 @@
         height: this.clientHeight / this.#size.height
       };
       this.scale = factors[mode] / this.#fit;
-      const point = mode === "fit" ? {x: 0.5, y: 0.5} : this.#center;
-      this.#paint(point, this.#middle);
+      const point = anchor ? this.#point(anchor) : mode === "fit" ? {x: 0.5, y: 0.5} : this.#center;
+      this.#paint(point, anchor || this.#middle);
     }
 
     fit() { this.#apply("fit"); }
-    fitWidth() { this.#apply("width"); }
-    fitHeight() { this.#apply("height"); }
+    fitWidth(anchor) { this.#apply("width", anchor); }
+    fitHeight(anchor) { this.#apply("height", anchor); }
     actualSize() { this.#apply("actual"); }
 
     zoom(scale, anchor = this.#middle, origin = anchor) {
@@ -288,6 +289,11 @@
         this.scale = Math.min(this.scale, this.maxScale);
         this.#paint(this.#center, this.#middle);
       } else this.#apply(this.mode);
+    }
+
+    cancelInteraction() {
+      this.#pending = null;
+      this.#clearPointers?.();
     }
 
     // Keep the old content visible while decoding. A later selection or

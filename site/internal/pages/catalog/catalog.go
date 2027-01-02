@@ -271,6 +271,15 @@ var componentPages = availableComponentPages([]Entry{
 		Kinds:       []components.Kind{components.KindKbd},
 	},
 	{
+		Key:         "components/media-viewer",
+		Path:        "/components/media-viewer",
+		Title:       "Media Viewer",
+		Active:      "media-viewer",
+		Description: "Expand images and diagrams, explore details and browse a gallery with touch or a keyboard.",
+		Section:     "Display",
+		Kinds:       []components.Kind{components.KindMediaViewer, components.KindMediaGallery},
+	},
+	{
 		Key:         "components/media-viewport",
 		Path:        "/components/media-viewport",
 		Title:       "Media Viewport",

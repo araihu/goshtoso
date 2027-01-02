@@ -259,3 +259,24 @@ func TestMediaViewportExpandedTouch(t *testing.T) {
 	require.NoError(t, err)
 	failures.RequireEmpty(t)
 }
+
+func TestMediaViewportWithoutResizeObserver(t *testing.T) {
+	page := newPage(t, sharedBrowser)
+	failures := watchPageFailures(page)
+	script, err := assets.ReadFile("js/media-viewport.js")
+	require.NoError(t, err)
+	require.NoError(t, page.SetContent(`<script>window.ResizeObserver = undefined</script>
+		<gs-media-viewport style="display:block;width:360px;height:300px"><svg viewBox="0 0 720 300"></svg></gs-media-viewport>`))
+	_, err = page.AddScriptTag(playwright.PageAddScriptTagOptions{Content: new(string(script))})
+	require.NoError(t, err)
+	_, err = page.Evaluate(`() => {
+        const view = document.querySelector("gs-media-viewport");
+        if (!view.ready || view.style.getPropertyValue("--gs-media-width") !== "360px") throw Error("initial fit");
+        view.style.width = "240px";
+        window.dispatchEvent(new Event("resize"));
+        if (view.style.getPropertyValue("--gs-media-width") !== "240px") throw Error("window resize");
+        view.remove();
+    }`)
+	require.NoError(t, err)
+	failures.RequireEmpty(t)
+}

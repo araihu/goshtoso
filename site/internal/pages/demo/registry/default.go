@@ -30,6 +30,7 @@ import (
 	kbdpage "github.com/araihu/goshtoso/site/internal/pages/demo/componentpages/kbd"
 	layoutpage "github.com/araihu/goshtoso/site/internal/pages/demo/componentpages/layout"
 	linkpage "github.com/araihu/goshtoso/site/internal/pages/demo/componentpages/link"
+	mediaviewerpage "github.com/araihu/goshtoso/site/internal/pages/demo/componentpages/mediaviewer"
 	mediaviewportpage "github.com/araihu/goshtoso/site/internal/pages/demo/componentpages/mediaviewport"
 	modalpage "github.com/araihu/goshtoso/site/internal/pages/demo/componentpages/modal"
 	navbarpage "github.com/araihu/goshtoso/site/internal/pages/demo/componentpages/navbar"
@@ -107,6 +108,7 @@ func mustDefault() *Registry {
 		iconpage.Definition,
 		kbdpage.Definition,
 		linkpage.Definition,
+		mediaviewerpage.Definition,
 		mediaviewportpage.Definition,
 		modalpage.Definition,
 		navbarpage.Definition,

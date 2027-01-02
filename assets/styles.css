@@ -1204,6 +1204,9 @@
   .max-h-full {
     max-height: 100%;
   }
+  .max-h-none {
+    max-height: none;
+  }
   .max-h-svh {
     max-height: 100svh;
   }
