@@ -25,6 +25,8 @@ type Entry struct {
 	// Package overrides the package directory when the documentation route and
 	// public Go package intentionally use different names.
 	Package string
+	// RelatedPackages lists additional component package directories documented here.
+	RelatedPackages []string
 }
 
 // GoPackagePath returns the public Go import path documented by this page.
@@ -37,9 +39,23 @@ func (e Entry) GoPackagePath() string {
 	return componentModulePath + strings.ReplaceAll(name, "-", "")
 }
 
+// GoPackagePaths returns all documented import paths, primary package first.
+func (e Entry) GoPackagePaths() []string {
+	paths := []string{e.GoPackagePath()}
+	for _, name := range e.RelatedPackages {
+		paths = append(paths, componentModulePath+name)
+	}
+	return paths
+}
+
 // GoDocsURL returns the pkg.go.dev URL for this package at an exact module version.
 func (e Entry) GoDocsURL(version string) string {
-	name := strings.TrimPrefix(e.GoPackagePath(), componentModulePath)
+	return GoDocsURL(e.GoPackagePath(), version)
+}
+
+// GoDocsURL returns a versioned documentation link for a component import path.
+func GoDocsURL(packagePath, version string) string {
+	name := strings.TrimPrefix(packagePath, componentModulePath)
 	return pkgGoDevModuleURL + version + "/components/" + name
 }
 
@@ -129,20 +145,12 @@ var componentPages = availableComponentPages([]Entry{
 		Path:        "/components/theme-editor",
 		Title:       "Theme Editor",
 		Active:      "theme-editor",
-		Description: "Edit complete theme snapshots with isolated previews and consumer-owned persistence.",
+		Description: "Customize a theme, check contrast, and export CSS. Use Theme Playground to try presets in light and dark modes.",
 		Section:     "Composition",
 		Order:       50,
-		Kinds:       []components.Kind{components.KindThemeEditor},
-	},
-	{
-		Key:         "components/theme-playground",
-		Path:        "/components/theme-playground",
-		Title:       "Theme Playground",
-		Active:      "theme-playground",
-		Description: "Preview theme definitions in an isolated same-origin document.",
-		Section:     "Composition",
-		Order:       51,
-		Kinds:       []components.Kind{components.KindThemePlayground},
+		Kinds:       []components.Kind{components.KindThemeEditor, components.KindThemePlayground},
+
+		RelatedPackages: []string{"themeplayground"},
 	},
 	{
 		Key:         "components/accordion",
@@ -679,12 +687,18 @@ func availableComponentPages(pages []Entry) []Entry {
 	return pages
 }
 
+func (e Entry) clone() Entry {
+	e.Kinds = slices.Clone(e.Kinds)
+	e.RelatedPackages = slices.Clone(e.RelatedPackages)
+	return e
+}
+
 // ComponentPages returns the component documentation entries in sidebar order.
-// Both the entry slice and each entry's Kinds slice are defensive copies.
+// Returned entries and their slices are defensive copies.
 func ComponentPages() []Entry {
 	pages := slices.Clone(componentPages)
 	for i := range pages {
-		pages[i].Kinds = slices.Clone(pages[i].Kinds)
+		pages[i] = pages[i].clone()
 	}
 	return pages
 }
@@ -693,8 +707,7 @@ func ComponentPages() []Entry {
 func Lookup(key string) (Entry, bool) {
 	for _, entry := range componentPages {
 		if entry.Key == key {
-			entry.Kinds = slices.Clone(entry.Kinds)
-			return entry, true
+			return entry.clone(), true
 		}
 	}
 	return Entry{}, false
@@ -704,8 +717,7 @@ func Lookup(key string) (Entry, bool) {
 func LookupActive(active string) (Entry, bool) {
 	for _, entry := range componentPages {
 		if entry.Active == active {
-			entry.Kinds = slices.Clone(entry.Kinds)
-			return entry, true
+			return entry.clone(), true
 		}
 	}
 	return Entry{}, false

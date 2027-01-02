@@ -46,6 +46,17 @@ func TestLandingPageRendersSEOMetadata(t *testing.T) {
 	require.Contains(t, body, `"@type":"SoftwareApplication"`)
 }
 
+func TestThemePlaygroundRedirectsToStandalonePreview(t *testing.T) {
+	s := &Server{}
+	req := httptest.NewRequest(http.MethodGet, "/components/theme-playground", nil)
+	rec := httptest.NewRecorder()
+
+	s.handleComponent(rec, req)
+
+	require.Equal(t, http.StatusMovedPermanently, rec.Code)
+	require.Equal(t, "/components/theme-editor#standalone-preview", rec.Header().Get("Location"))
+}
+
 func TestLandingThemePlaygroundRouteRendersIsolatedDocument(t *testing.T) {
 	s := &Server{}
 	req := httptest.NewRequest(http.MethodGet, "/playground/theme", nil)
@@ -98,6 +109,8 @@ func TestRobotsAndSitemapExposePublicPages(t *testing.T) {
 	require.True(t, strings.HasPrefix(body, `<?xml version="1.0" encoding="UTF-8"?>`))
 	require.Contains(t, body, `<loc>https://goshtoso.araihu.com/</loc>`)
 	require.Contains(t, body, `<loc>https://goshtoso.araihu.com/components/accordion</loc>`)
+	require.Contains(t, body, `<loc>https://goshtoso.araihu.com/components/theme-editor</loc>`)
+	require.NotContains(t, body, `<loc>https://goshtoso.araihu.com/components/theme-playground</loc>`)
 	require.Contains(t, body, `<loc>https://goshtoso.araihu.com/docs/agents</loc>`)
 	require.NotContains(t, body, `/docs/application-patterns`)
 	require.Contains(t, body, `<loc>https://goshtoso.araihu.com/examples/chat</loc>`)
